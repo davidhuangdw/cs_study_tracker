@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CS 经典问题与故障场景表</title>
+  <style>
+    :root {
+      --bg: light-dark(#f6f7f9, #0f1115);
+      --surface: light-dark(#ffffff, #161a22);
+      --surface-2: light-dark(#f0f2f5, #1d222c);
+      --border: light-dark(#e2e6ed, #2a3140);
+      --text: light-dark(#16191f, #e8ecf2);
+      --muted: light-dark(#5c6573, #98a2b3);
+      --accent: light-dark(#2563eb, #60a5fa);
+      --accent-soft: light-dark(#eff6ff, #172554);
+      --ok-fg: light-dark(#15803d, #4ade80);
+      --ok-bg: light-dark(#dcfce7, #14532d);
+      --warn-fg: light-dark(#b45309, #fbbf24);
+      --warn-bg: light-dark(#fef3c7, #451a03);
+      --p0-fg: light-dark(#991b1b, #fca5a5);
+      --p0-bg: light-dark(#fee2e2, #450a0a);
+      color-scheme: light dark;
+    }
+    * { box-sizing: border-box; }
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body { margin: 0; padding: 16px 20px 28px; line-height: 1.5; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 500; cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    .filter-control {
+      height: 30px; padding: 0 9px; font-size: 0.8rem; color: var(--text);
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+    }
+    .search-input { flex: 1 1 200px; min-width: 160px; }
+    .table-wrapper {
+      overflow: auto; max-block-size: calc(100vh - 180px);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      container-type: inline-size;
+    }
+    table { width: 100%; min-inline-size: 1060px; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; }
+    thead { position: sticky; inset-block-start: 0; z-index: 2; background: var(--surface-2); }
+    thead th {
+      border-bottom: 1px solid var(--border); font-size: 0.75rem; color: var(--muted);
+      text-align: left; white-space: nowrap; padding: 8px 10px;
+    }
+    thead th:has(> button) { padding: 0; }
+    .sort-btn {
+      display: flex; align-items: center; gap: 4px; width: 100%; min-height: 36px; padding: 6px 10px;
+      border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    .sort-icon {
+      display: inline-block; width: 9px; height: 9px; opacity: 0.35; background: currentColor;
+      clip-path: polygon(50% 10%, 90% 45%, 10% 45%, 50% 10%, 50% 90%, 10% 55%, 90% 55%, 50% 90%);
+    }
+    th[aria-sort] .sort-btn { color: var(--accent); }
+    th[aria-sort="ascending"] .sort-icon { opacity: 1; clip-path: polygon(50% 18%, 90% 76%, 10% 76%); }
+    th[aria-sort="descending"] .sort-icon { opacity: 1; clip-path: polygon(50% 82%, 90% 24%, 10% 24%); }
+    tbody tr { background: var(--surface); }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, var(--surface)); }
+    tbody tr:hover { background: var(--accent-soft); }
+    tbody tr[hidden] { display: none !important; }
+    tbody td { border-bottom: 1px solid var(--border); padding: 9px 10px; vertical-align: top; }
+    .col-id, .col-pri, .col-kind, .col-diff, .col-mastery, .col-date { white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
+    .col-concept { min-width: 155px; white-space: nowrap; }
+    .col-text { min-width: 210px; max-width: 290px; }
+    .col-answer { min-width: 120px; max-width: 300px; }
+    .answer-box summary {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 500;
+      color: var(--accent); background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      cursor: pointer; list-style: none; user-select: none;
+    }
+    .answer-box summary::-webkit-details-marker { display: none; }
+    .answer-box summary:hover { filter: brightness(0.96); }
+    .answer-box summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .answer-box[open] summary {
+      margin-bottom: 6px; color: var(--muted); background: var(--surface-2); border-color: var(--border);
+    }
+    .answer-box[open] summary::after { content: "（收起）"; font-weight: 400; }
+    .answer-body { font-size: 0.81rem; line-height: 1.5; }
+    .muted { color: var(--muted); }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .pri-p0 { color: var(--p0-fg); background: var(--p0-bg); }
+    .chip { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; border: 1px solid var(--border); background: var(--surface-2); }
+    .diff-高 { color: var(--p0-fg); border-color: color-mix(in srgb, var(--p0-fg) 30%, transparent); background: var(--p0-bg); }
+    .cell-select {
+      height: 28px; padding: 0 6px; font-size: 0.78rem; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 5px;
+    }
+    .m-已掌握 { color: var(--ok-fg); background: var(--ok-bg); }
+    .m-需复习 { color: var(--warn-fg); background: var(--warn-bg); }
+    .meta { margin-left: auto; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CS 经典问题与故障场景表</h1>
+      <p>沉淀已讨论过的典型坑、错误假设与生产根治防线 · 支持排序 / 筛选 / 导出 CSV</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="./full-stack-cs-concepts.html" style="display:inline-flex;align-items:center;text-decoration:none;">← 概念总表</a>
+      <button type="button" class="btn btn-primary" id="export-btn">导出 CSV</button>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="筛选">
+    <select id="f-concept" class="filter-control" aria-label="按关联概念筛选">
+      <option value="">全部关联概念</option>
+      <option value="连接池、超时、重试与背压">#5 连接池、超时、重试与背压</option>
+      <option value="MVCC 与行锁/间隙锁/死锁">#11 MVCC 与行锁/间隙锁/死锁</option>
+      <option value="事件循环（Event Loop）、微任务与宏任务">#16 事件循环（Event Loop）、微任务与宏任务</option>
+      <option value="幂等性设计与去重键">#18 幂等性设计与去重键</option>
+      <option value="缓存穿透、击穿、雪崩与双写一致性">#22 缓存穿透、击穿、雪崩与双写一致性</option>
+    </select>
+    <select id="f-kind" class="filter-control" aria-label="按问题类型筛选">
+      <option value="">全部问题类型</option>
+      <option value="API契约">API契约</option>
+      <option value="一致性">一致性</option>
+      <option value="并发竞态">并发竞态</option>
+      <option value="故障场景">故障场景</option>
+      <option value="架构权衡">架构权衡</option>
+      <option value="死锁">死锁</option>
+    </select>
+    <select id="f-mastery" class="filter-control" aria-label="按掌握情况筛选">
+      <option value="">全部掌握情况</option>
+      <option value="需复习">需复习</option>
+      <option value="已掌握">已掌握</option>
+      <option value="未作答">未作答</option>
+    </select>
+    <input type="search" id="f-search" class="filter-control search-input" placeholder="搜索场景 / 根因 / 解法…" aria-label="搜索">
+    <button type="button" class="btn" id="toggle-all-btn" aria-pressed="false">显示全部答案</button>
+    <span class="meta" id="count-meta">24 / 24</span>
+  </section>
+
+  <div tabindex="0" role="region" aria-labelledby="cap" class="table-wrapper">
+    <table id="q-table">
+      <caption id="cap" class="sr-only">CS 经典问题与故障场景表</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-type="text" aria-sort="ascending"><button type="button" class="sort-btn" commandfor="q-table" command="--sort" aria-description="Sortable">题号 <span class="sort-icon" aria-hidden="true"></span></button></th>
+          <th scope="col" data-type="number"><button type="button" class="sort-btn" commandfor="q-table" command="--sort" aria-description="Sortable">优先级 <span class="sort-icon" aria-hidden="true"></span></button></th>
+          <th scope="col" data-type="number"><button type="button" class="sort-btn" commandfor="q-table" command="--sort" aria-description="Sortable">关联概念 <span class="sort-icon" aria-hidden="true"></span></button></th>
+          <th scope="col" data-type="text"><button type="button" class="sort-btn" commandfor="q-table" command="--sort" aria-description="Sortable">类型 <span class="sort-icon" aria-hidden="true"></span></button></th>
+          <th scope="col" data-type="number"><button type="button" class="sort-btn" commandfor="q-table" command="--sort" aria-description="Sortable">难度 <span class="sort-icon" aria-hidden="true"></span></button></th>
+          <th scope="col">经典问题 / 场景</th>
+          <th scope="col">核心根因 / 陷阱</th>
+          <th scope="col">解法 / 防线</th>
+          <th scope="col" data-type="text"><button type="button" class="sort-btn" commandfor="q-table" command="--sort" aria-description="Sortable">掌握情况 <span class="sort-icon" aria-hidden="true"></span></button></th>
+          <th scope="col" data-type="text"><button type="button" class="sort-btn" commandfor="q-table" command="--sort" aria-description="Sortable">复习日期 <span class="sort-icon" aria-hidden="true"></span></button></th>
+        </tr>
+      </thead>
+      <tbody id="q-tbody">
+        <tr data-id="Q01" data-pri="P0" data-concept="幂等性设计与去重键" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q01">Q01</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="018"><strong>#18</strong> 幂等性设计与去重键</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">用户只打算付一次钱，但请求响应超时或网关/客户端重试后，订单被创建或扣款了两次。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">写操作无唯一业务标识，服务端无法区分“超时重试”与“新的合法请求”。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">客户端生成唯一 Idempotency-Key，服务端按 key 识别重试并返回原结果；仅靠前端按钮置灰防不住网络/代理重试。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q01 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-26">2026-12-26</td>
+        </tr>
+        <tr data-id="Q02" data-pri="P0" data-concept="幂等性设计与去重键" data-kind="一致性" data-mastery="已掌握">
+          <td class="col-id" data-value="Q02">Q02</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="018"><strong>#18</strong> 幂等性设计与去重键</td>
+          <td class="col-kind" data-value="一致性"><span class="chip">一致性</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">后端分 3 步：1) SELECT 查 key → 2) 改业务表 → 3) INSERT key，没有打包进同一事务，第 2 步后崩溃。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">业务副作用与幂等键落库非原子；重试时查不到 key，副作用再次执行。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">将本地业务写入与幂等键记录放在同一数据库事务里原子提交（或先占位后更新状态机）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q02 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-26">2026-12-26</td>
+        </tr>
+        <tr data-id="Q03" data-pri="P0" data-concept="幂等性设计与去重键" data-kind="并发竞态" data-mastery="已掌握">
+          <td class="col-id" data-value="Q03">Q03</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="018"><strong>#18</strong> 幂等性设计与去重键</td>
+          <td class="col-kind" data-value="并发竞态"><span class="chip">并发竞态</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">同一 Idempotency-Key 同一毫秒打到两台实例，虽然包了本地事务，但 key 列只有普通索引无 UNIQUE。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">默认隔离级别快照读下，A/B 同时 SELECT 都见“不存在”，双双往下执行并提交（check-then-insert 竞态）。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">给幂等键加数据库 UNIQUE 唯一约束，改为直接 INSERT 占位并处理冲突，不要先 SELECT 再 INSERT。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q03 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-26">2026-12-26</td>
+        </tr>
+        <tr data-id="Q04" data-pri="P0" data-concept="幂等性设计与去重键" data-kind="并发竞态" data-mastery="已掌握">
+          <td class="col-id" data-value="Q04">Q04</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="018"><strong>#18</strong> 幂等性设计与去重键</td>
+          <td class="col-kind" data-value="并发竞态"><span class="chip">并发竞态</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">在 READ COMMITTED（RC）隔离级别下，用 SELECT ... FOR UPDATE 去锁一个还不存在的幂等键。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">RC 下不存在的行无行可锁，加锁无法阻止两个事务同时进入并各自插入。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">性价比上 UNIQUE 约束远高于拉高到 SERIALIZABLE 隔离级别；用 UNIQUE + 先 INSERT 占位。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q04 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-26">2026-12-26</td>
+        </tr>
+        <tr data-id="Q05" data-pri="P0" data-concept="幂等性设计与去重键" data-kind="一致性" data-mastery="已掌握">
+          <td class="col-id" data-value="Q05">Q05</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="018"><strong>#18</strong> 幂等性设计与去重键</td>
+          <td class="col-kind" data-value="一致性"><span class="chip">一致性</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">流程：INSERT PENDING 提交 → 调第三方支付 HTTP 已扣款成功 → UPDATE DONE 前服务 OOM 重启，随后带同 key 重试查到 PENDING。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">远程 HTTP 调用无法纳入本地 DB 事务，存在“下游已成功、本地状态未终结”的崩溃窗口。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">幂等键端到端透传（下游写请求带稳定 req-id）+ 后台任务轮询 PENDING 对账/幂等重试（若下游不幂等则先查单）；同步撞到 PENDING 回 202/409。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q05 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-26">2026-12-26</td>
+        </tr>
+        <tr data-id="Q06" data-pri="P0" data-concept="幂等性设计与去重键" data-kind="API契约" data-mastery="需复习">
+          <td class="col-id" data-value="Q06">Q06</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="018"><strong>#18</strong> 幂等性设计与去重键</td>
+          <td class="col-kind" data-value="API契约"><span class="chip">API契约</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">买 1 台手机点提交带 key=K1 超时，用户未刷新顺手改为 2 台再点提交，仍复用了 K1。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">仅按 key 去重会静默返回 1 台的结果或造成 1 台/2 台结果模糊。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">前端显式提示 loading，变更业务意图必须换新 key；后端硬防线：存 request_hash（请求体摘要），同 key 不同摘要直接拒 409/422。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="需复习">
+            <select class="cell-select mastery-select m-需复习" aria-label="Q06 掌握情况"><option value="未作答">未作答</option><option value="需复习" selected>需复习</option><option value="已掌握">已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-26">2026-12-26</td>
+        </tr>
+        <tr data-id="Q07" data-pri="P0" data-concept="MVCC 与行锁/间隙锁/死锁" data-kind="死锁" data-mastery="已掌握">
+          <td class="col-id" data-value="Q07">Q07</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="011"><strong>#11</strong> MVCC 与行锁/间隙锁/死锁</td>
+          <td class="col-kind" data-value="死锁"><span class="chip">死锁</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">表里有 id=10 和 id=20：T1 A UPDATE 10 → T2 B UPDATE 20 → T3 A UPDATE 20 → T4 B UPDATE 10。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">两个事务以相反顺序申请互斥行锁，形成等待环。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">约定并强制按统一主键/ID 排序顺序加锁，或拆分/缩短事务持有锁时间；业务侧对死锁错误做有限重试。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q07 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q08" data-pri="P0" data-concept="MVCC 与行锁/间隙锁/死锁" data-kind="死锁" data-mastery="已掌握">
+          <td class="col-id" data-value="Q08">Q08</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="011"><strong>#11</strong> MVCC 与行锁/间隙锁/死锁</td>
+          <td class="col-kind" data-value="死锁"><span class="chip">死锁</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">MySQL InnoDB RR，表只有 id=10 和 20：T1 A SELECT id=15 FOR UPDATE → T2 B SELECT id=15 FOR UPDATE → T3 A INSERT 15 → T4 B INSERT 15。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">误以为不存在的行没锁；实际 RR 会加间隙锁 (10,20)。间隙锁彼此兼容（T2 不阻塞），但各自阻塞对方 INSERT 的插入意向锁，T3/T4 互等成死锁。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">确保单行唯一时加 UNIQUE 约束并去掉先查后插、直接 INSERT；若业务不需要 RR 幻读防护，评估切到 RC 减少间隙锁。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q08 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q09" data-pri="P0" data-concept="MVCC 与行锁/间隙锁/死锁" data-kind="一致性" data-mastery="已掌握">
+          <td class="col-id" data-value="Q09">Q09</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="011"><strong>#11</strong> MVCC 与行锁/间隙锁/死锁</td>
+          <td class="col-kind" data-value="一致性"><span class="chip">一致性</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">RR 下 id=10 的 user_id=1：T1 A SELECT 读到 1 → T2 B UPDATE 为 99 并提交 → T3 A 再 SELECT → T4 A 执行 UPDATE user_id=user_id+1。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">混用快照读与当前读的直觉陷阱：普通 SELECT 复用首次 ReadView 读到 1；UPDATE 走当前读读到最新提交值 99。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">T3 读 1，T4 更新为 100（之后 A 自己再普通 SELECT 也能看到 100）。涉及并发扣减/累加务必用原子当前读更新，不要读出旧值算完写回。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q09 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q10" data-pri="P0" data-concept="缓存穿透、击穿、雪崩与双写一致性" data-kind="一致性" data-mastery="已掌握">
+          <td class="col-id" data-value="Q10">Q10</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="022"><strong>#22</strong> 缓存穿透、击穿、雪崩与双写一致性</td>
+          <td class="col-kind" data-value="一致性"><span class="chip">一致性</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">Cache-Aside 写操作写成“先删 Redis 再更新 DB”，并发读写下导致 Redis 长期留存旧值。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">W 删缓存后尚未更新完 DB，R 插队 miss 读到 DB 旧值并回填缓存，W 随后提交 DB 但不再删缓存。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">改为“先更新 DB 再删缓存”（删除比写缓存更幂等，避免并发乱序覆盖）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q10 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q11" data-pri="P0" data-concept="缓存穿透、击穿、雪崩与双写一致性" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q11">Q11</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="022"><strong>#22</strong> 缓存穿透、击穿、雪崩与双写一致性</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">先更新 DB 成功，但在删 Redis 前进程 OOM 重启或网络闪断，导致 DB 新值、Redis 长期旧值。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">更新 DB 与删 Redis 是两个外部系统操作，无法原子绑定；把 Redis 写进 DB 事务会强耦合可用性与延迟。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">用独立 Outbox 表或 CDC 订阅 binlog 投递 MQ，消费者失败重试删缓存，做到解耦与最终一致，再配 TTL 兜底。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q11 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q12" data-pri="P0" data-concept="缓存穿透、击穿、雪崩与双写一致性" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q12">Q12</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="022"><strong>#22</strong> 缓存穿透、击穿、雪崩与双写一致性</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">大量查询不存在的 id（缓存没有、DB 也没有），请求全部穿透两层直击 DB，CPU 飙高。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">正常 Cache-Aside 只回填 DB 查到的结果，查不到的 key 每次都 miss。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">入口参数校验 + 缓存短 TTL 空值（not-found） + 布隆过滤器拦截不存在的 key。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q12 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q13" data-pri="P0" data-concept="缓存穿透、击穿、雪崩与双写一致性" data-kind="并发竞态" data-mastery="已掌握">
+          <td class="col-id" data-value="Q13">Q13</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="022"><strong>#22</strong> 缓存穿透、击穿、雪崩与双写一致性</td>
+          <td class="col-kind" data-value="并发竞态"><span class="chip">并发竞态</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">单个超级热点 key（DB 里存在）刚好过期，瞬间海量并发全打在 DB 的这一行上。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">缓存过期到第一个请求回填完成之间的窗口内，所有并发请求同时 miss 并回源 DB。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">按 key 维度做互斥锁 / singleflight（只放 1 个请求回源重建），超热点可用逻辑过期永不过期 + 后台异步刷新。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q13 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q14" data-pri="P0" data-concept="缓存穿透、击穿、雪崩与双写一致性" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q14">Q14</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="022"><strong>#22</strong> 缓存穿透、击穿、雪崩与双写一致性</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">大量不同 key 在同一秒集体过期（或 Redis 整机宕机），整片流量同时砸向 DB。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">批量写入缓存时用了相同的固定 TTL，导致同时失效，或无缓存降级保护。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">TTL 加随机抖动（jitter）打散过期时间；配合 Redis 高可用集群、限流与熔断降级。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q14 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q15" data-pri="P0" data-concept="缓存穿透、击穿、雪崩与双写一致性" data-kind="故障场景" data-mastery="需复习">
+          <td class="col-id" data-value="Q15">Q15</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="022"><strong>#22</strong> 缓存穿透、击穿、雪崩与双写一致性</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">已上线“缓存 not-found 空值(TTL=5min)”，攻击者每秒发 5 万个完全不重复的随机不存在 id。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">不重复 ID 既每次都穿透到 DB，又把大量无用空值写满 Redis 内存、挤出热点数据。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">前置布隆过滤器（极小内存判断“一定不存在”）+ 接口限流/异常空值频率检测 + 缩短空值 TTL + 参数格式校验。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="需复习">
+            <select class="cell-select mastery-select m-需复习" aria-label="Q15 掌握情况"><option value="未作答">未作答</option><option value="需复习" selected>需复习</option><option value="已掌握">已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q16" data-pri="P0" data-concept="连接池、超时、重试与背压" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q16">Q16</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="005"><strong>#5</strong> 连接池、超时、重试与背压</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">链路 网关-&gt;A-&gt;B-&gt;DB，B 慢查询拖到 2s（未宕机），A 配了重试且无并发隔离，几分钟后 A 及不依赖 B 的接口全挂。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">慢请求占满共享线程/连接池导致无辜接口饿死；上游超时重试进一步推高 B 与 DB 负载形成正反馈（重试风暴）。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">舱壁隔离（限制调 B 的并发/连接池上限）、合理超时、熔断降级，禁止无保护盲目重试。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q16 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q17" data-pri="P0" data-concept="连接池、超时、重试与背压" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q17">Q17</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="005"><strong>#5</strong> 连接池、超时、重试与背压</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">网关-&gt;A-&gt;B-&gt;C 三层每层各自配 超时=2s、重试=3次（1原始+3重试），C 卡顿 3s 时最坏打多少次？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">多层叠加重试呈指数放大（4*4*4=64 倍）；且没有 Deadline 透传，上游已超时放弃而下游仍在空算。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">只在最贴近故障点的单层对幂等请求做重试（配退避+抖动+重试预算）；全链路透传剩余 Deadline，超时立即取消下游。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q17 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q18" data-pri="P0" data-concept="连接池、超时、重试与背压" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q18">Q18</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="005"><strong>#5</strong> 连接池、超时、重试与背压</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">服务 A 处理上限 100 QPS，前端挂无界内存队列，突然涌入 500 QPS 持续 2 分钟。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">缺乏背压导致队列无限增长：1) 内存 OOM；2) 排队延迟超过上游超时，出队处理的全是已失效请求。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">改用有界队列 + Fail Fast（返回 429/503 主动卸荷），把压力显式反馈回上游。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q18 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q19" data-pri="P0" data-concept="连接池、超时、重试与背压" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q19">Q19</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="005"><strong>#5</strong> 连接池、超时、重试与背压</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">高并发报 connection pool exhausted，DB 仅 8 核 CPU，有人建议将 maxOpenConns 从 20 直接调到 500。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">连接池过大导致 DB 内部锁争用、CPU 上下文切换与磁盘/缓存抖动剧增，延迟升高、吞吐反而下降。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">连接池按 DB 核心数合理设上限（宁可在应用侧短暂排队也别压垮 DB），并分开配置获取连接/建连/读写超时。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q19 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q20" data-pri="P0" data-concept="连接池、超时、重试与背压" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q20">Q20</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="005"><strong>#5</strong> 连接池、超时、重试与背压</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">高峰期 A 返回 429/503 保住核心流量 50ms 延迟，同事提议网关对 429/503 自动重试 3 次改善报错率。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">429/503 是明确的背压降速信号，在网关盲目重试等于把刚卸掉的流量重新灌回来制造二次雪崩。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">拒绝无脑网关重试；若需重试，仅限幂等请求，且必须带指数退避 + Jitter、重试预算上限，并尊重 Retry-After 头。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q20 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q21" data-pri="P0" data-concept="事件循环（Event Loop）、微任务与宏任务" data-kind="并发竞态" data-mastery="已掌握">
+          <td class="col-id" data-value="Q21">Q21</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="016"><strong>#16</strong> 事件循环（Event Loop）、微任务与宏任务</td>
+          <td class="col-kind" data-value="并发竞态"><span class="chip">并发竞态</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">同步打印 A -&gt; setTimeout(B,0) -&gt; Promise.resolve().then(打印C并setTimeout(D,0)).then(打印E) -&gt; 同步打印 F，预测顺序。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">易误以为已 resolved 的 Promise.then 会立刻同步执行；实际仍须进微任务队列等当前同步调用栈清空。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">正确顺序 A F C E B D：同步栈(A,F) -&gt; 清空微任务队列(C,E，期间注册 D) -&gt; 下一轮宏任务(B,D)。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q21 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q22" data-pri="P0" data-concept="事件循环（Event Loop）、微任务与宏任务" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q22">Q22</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="016"><strong>#16</strong> 事件循环（Event Loop）、微任务与宏任务</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">对比 loop1: Promise.resolve().then(loop1) 与 loop2: setTimeout(loop2, 0) 在浏览器里的渲染与点击表现。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">浏览器渲染与输入事件在微任务队列彻底清空后才会执行；loop1 不断往当前轮微任务队列追加，队列永不空。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">loop1 导致页面彻底卡死/饿死；loop2 每次只调度下一轮宏任务，浏览器能在间隙正常渲染与响应点击。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q22 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q23" data-pri="P0" data-concept="事件循环（Event Loop）、微任务与宏任务" data-kind="并发竞态" data-mastery="需复习">
+          <td class="col-id" data-value="Q23">Q23</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="016"><strong>#16</strong> 事件循环（Event Loop）、微任务与宏任务</td>
+          <td class="col-kind" data-value="并发竞态"><span class="chip">并发竞态</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">async foo(): log(1) -&gt; await new Promise(r =&gt; { log(2); r(); }) -&gt; log(3)；调用 foo() 后 log(4)，预测顺序。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">易把 new Promise(executor) 当作异步微任务；实际上 executor 立刻同步执行，只有 await 后面的代码进微任务队列。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">正确顺序 1 2 4 3：1、2、4 均在同步调用栈内执行，3 作为 await continuation 在本轮微任务阶段执行。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="需复习">
+            <select class="cell-select mastery-select m-需复习" aria-label="Q23 掌握情况"><option value="未作答">未作答</option><option value="需复习" selected>需复习</option><option value="已掌握">已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+        <tr data-id="Q24" data-pri="P0" data-concept="事件循环（Event Loop）、微任务与宏任务" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q24">Q24</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="016"><strong>#16</strong> 事件循环（Event Loop）、微任务与宏任务</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">前端需计算 10 万条本地数据并实时刷新进度条，若写成 Promise.resolve().then(nextChunk) 递归分片，页面会怎样？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">微任务分片仍在同一轮渲染前连续跑完，浏览器没机会重绘进度条也无法响应点击。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">改用宏任务分片（setTimeout(0) / requestAnimationFrame / scheduler.yield()）让出主线程，或把 CPU 计算移入 Web Worker。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q24 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const KEY = "classic-cs-questions-mastery-v1";
+      const HEADERS = ["题号", "关联总排名", "优先级", "分类", "关联概念", "问题类型", "难度", "经典问题 / 场景", "核心根因 / 陷阱", "解法 / 防线", "掌握情况", "复习日期"];
+      const SEED = [{"id": "Q01", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "故障场景", "difficulty": "中", "scenario": "用户只打算付一次钱，但请求响应超时或网关/客户端重试后，订单被创建或扣款了两次。", "rootCause": "写操作无唯一业务标识，服务端无法区分“超时重试”与“新的合法请求”。", "solution": "客户端生成唯一 Idempotency-Key，服务端按 key 识别重试并返回原结果；仅靠前端按钮置灰防不住网络/代理重试。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q02", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "一致性", "difficulty": "中", "scenario": "后端分 3 步：1) SELECT 查 key → 2) 改业务表 → 3) INSERT key，没有打包进同一事务，第 2 步后崩溃。", "rootCause": "业务副作用与幂等键落库非原子；重试时查不到 key，副作用再次执行。", "solution": "将本地业务写入与幂等键记录放在同一数据库事务里原子提交（或先占位后更新状态机）。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q03", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "并发竞态", "difficulty": "中", "scenario": "同一 Idempotency-Key 同一毫秒打到两台实例，虽然包了本地事务，但 key 列只有普通索引无 UNIQUE。", "rootCause": "默认隔离级别快照读下，A/B 同时 SELECT 都见“不存在”，双双往下执行并提交（check-then-insert 竞态）。", "solution": "给幂等键加数据库 UNIQUE 唯一约束，改为直接 INSERT 占位并处理冲突，不要先 SELECT 再 INSERT。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q04", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "并发竞态", "difficulty": "高", "scenario": "在 READ COMMITTED（RC）隔离级别下，用 SELECT ... FOR UPDATE 去锁一个还不存在的幂等键。", "rootCause": "RC 下不存在的行无行可锁，加锁无法阻止两个事务同时进入并各自插入。", "solution": "性价比上 UNIQUE 约束远高于拉高到 SERIALIZABLE 隔离级别；用 UNIQUE + 先 INSERT 占位。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q05", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "一致性", "difficulty": "高", "scenario": "流程：INSERT PENDING 提交 → 调第三方支付 HTTP 已扣款成功 → UPDATE DONE 前服务 OOM 重启，随后带同 key 重试查到 PENDING。", "rootCause": "远程 HTTP 调用无法纳入本地 DB 事务，存在“下游已成功、本地状态未终结”的崩溃窗口。", "solution": "幂等键端到端透传（下游写请求带稳定 req-id）+ 后台任务轮询 PENDING 对账/幂等重试（若下游不幂等则先查单）；同步撞到 PENDING 回 202/409。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q06", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "API契约", "difficulty": "高", "scenario": "买 1 台手机点提交带 key=K1 超时，用户未刷新顺手改为 2 台再点提交，仍复用了 K1。", "rootCause": "仅按 key 去重会静默返回 1 台的结果或造成 1 台/2 台结果模糊。", "solution": "前端显式提示 loading，变更业务意图必须换新 key；后端硬防线：存 request_hash（请求体摘要），同 key 不同摘要直接拒 409/422。", "mastery": "需复习", "date": "2026-12-26"}, {"id": "Q07", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "死锁", "difficulty": "中", "scenario": "表里有 id=10 和 id=20：T1 A UPDATE 10 → T2 B UPDATE 20 → T3 A UPDATE 20 → T4 B UPDATE 10。", "rootCause": "两个事务以相反顺序申请互斥行锁，形成等待环。", "solution": "约定并强制按统一主键/ID 排序顺序加锁，或拆分/缩短事务持有锁时间；业务侧对死锁错误做有限重试。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q08", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "死锁", "difficulty": "高", "scenario": "MySQL InnoDB RR，表只有 id=10 和 20：T1 A SELECT id=15 FOR UPDATE → T2 B SELECT id=15 FOR UPDATE → T3 A INSERT 15 → T4 B INSERT 15。", "rootCause": "误以为不存在的行没锁；实际 RR 会加间隙锁 (10,20)。间隙锁彼此兼容（T2 不阻塞），但各自阻塞对方 INSERT 的插入意向锁，T3/T4 互等成死锁。", "solution": "确保单行唯一时加 UNIQUE 约束并去掉先查后插、直接 INSERT；若业务不需要 RR 幻读防护，评估切到 RC 减少间隙锁。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q09", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "一致性", "difficulty": "中", "scenario": "RR 下 id=10 的 user_id=1：T1 A SELECT 读到 1 → T2 B UPDATE 为 99 并提交 → T3 A 再 SELECT → T4 A 执行 UPDATE user_id=user_id+1。", "rootCause": "混用快照读与当前读的直觉陷阱：普通 SELECT 复用首次 ReadView 读到 1；UPDATE 走当前读读到最新提交值 99。", "solution": "T3 读 1，T4 更新为 100（之后 A 自己再普通 SELECT 也能看到 100）。涉及并发扣减/累加务必用原子当前读更新，不要读出旧值算完写回。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q10", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "一致性", "difficulty": "中", "scenario": "Cache-Aside 写操作写成“先删 Redis 再更新 DB”，并发读写下导致 Redis 长期留存旧值。", "rootCause": "W 删缓存后尚未更新完 DB，R 插队 miss 读到 DB 旧值并回填缓存，W 随后提交 DB 但不再删缓存。", "solution": "改为“先更新 DB 再删缓存”（删除比写缓存更幂等，避免并发乱序覆盖）。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q11", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "高", "scenario": "先更新 DB 成功，但在删 Redis 前进程 OOM 重启或网络闪断，导致 DB 新值、Redis 长期旧值。", "rootCause": "更新 DB 与删 Redis 是两个外部系统操作，无法原子绑定；把 Redis 写进 DB 事务会强耦合可用性与延迟。", "solution": "用独立 Outbox 表或 CDC 订阅 binlog 投递 MQ，消费者失败重试删缓存，做到解耦与最终一致，再配 TTL 兜底。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q12", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "中", "scenario": "大量查询不存在的 id（缓存没有、DB 也没有），请求全部穿透两层直击 DB，CPU 飙高。", "rootCause": "正常 Cache-Aside 只回填 DB 查到的结果，查不到的 key 每次都 miss。", "solution": "入口参数校验 + 缓存短 TTL 空值（not-found） + 布隆过滤器拦截不存在的 key。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q13", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "并发竞态", "difficulty": "中", "scenario": "单个超级热点 key（DB 里存在）刚好过期，瞬间海量并发全打在 DB 的这一行上。", "rootCause": "缓存过期到第一个请求回填完成之间的窗口内，所有并发请求同时 miss 并回源 DB。", "solution": "按 key 维度做互斥锁 / singleflight（只放 1 个请求回源重建），超热点可用逻辑过期永不过期 + 后台异步刷新。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q14", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "中", "scenario": "大量不同 key 在同一秒集体过期（或 Redis 整机宕机），整片流量同时砸向 DB。", "rootCause": "批量写入缓存时用了相同的固定 TTL，导致同时失效，或无缓存降级保护。", "solution": "TTL 加随机抖动（jitter）打散过期时间；配合 Redis 高可用集群、限流与熔断降级。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q15", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "高", "scenario": "已上线“缓存 not-found 空值(TTL=5min)”，攻击者每秒发 5 万个完全不重复的随机不存在 id。", "rootCause": "不重复 ID 既每次都穿透到 DB，又把大量无用空值写满 Redis 内存、挤出热点数据。", "solution": "前置布隆过滤器（极小内存判断“一定不存在”）+ 接口限流/异常空值频率检测 + 缩短空值 TTL + 参数格式校验。", "mastery": "需复习", "date": "2026-12-27"}, {"id": "Q16", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "中", "scenario": "链路 网关->A->B->DB，B 慢查询拖到 2s（未宕机），A 配了重试且无并发隔离，几分钟后 A 及不依赖 B 的接口全挂。", "rootCause": "慢请求占满共享线程/连接池导致无辜接口饿死；上游超时重试进一步推高 B 与 DB 负载形成正反馈（重试风暴）。", "solution": "舱壁隔离（限制调 B 的并发/连接池上限）、合理超时、熔断降级，禁止无保护盲目重试。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q17", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "架构权衡", "difficulty": "高", "scenario": "网关->A->B->C 三层每层各自配 超时=2s、重试=3次（1原始+3重试），C 卡顿 3s 时最坏打多少次？", "rootCause": "多层叠加重试呈指数放大（4*4*4=64 倍）；且没有 Deadline 透传，上游已超时放弃而下游仍在空算。", "solution": "只在最贴近故障点的单层对幂等请求做重试（配退避+抖动+重试预算）；全链路透传剩余 Deadline，超时立即取消下游。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q18", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "中", "scenario": "服务 A 处理上限 100 QPS，前端挂无界内存队列，突然涌入 500 QPS 持续 2 分钟。", "rootCause": "缺乏背压导致队列无限增长：1) 内存 OOM；2) 排队延迟超过上游超时，出队处理的全是已失效请求。", "solution": "改用有界队列 + Fail Fast（返回 429/503 主动卸荷），把压力显式反馈回上游。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q19", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "架构权衡", "difficulty": "中", "scenario": "高并发报 connection pool exhausted，DB 仅 8 核 CPU，有人建议将 maxOpenConns 从 20 直接调到 500。", "rootCause": "连接池过大导致 DB 内部锁争用、CPU 上下文切换与磁盘/缓存抖动剧增，延迟升高、吞吐反而下降。", "solution": "连接池按 DB 核心数合理设上限（宁可在应用侧短暂排队也别压垮 DB），并分开配置获取连接/建连/读写超时。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q20", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "高", "scenario": "高峰期 A 返回 429/503 保住核心流量 50ms 延迟，同事提议网关对 429/503 自动重试 3 次改善报错率。", "rootCause": "429/503 是明确的背压降速信号，在网关盲目重试等于把刚卸掉的流量重新灌回来制造二次雪崩。", "solution": "拒绝无脑网关重试；若需重试，仅限幂等请求，且必须带指数退避 + Jitter、重试预算上限，并尊重 Retry-After 头。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q21", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "并发竞态", "difficulty": "中", "scenario": "同步打印 A -> setTimeout(B,0) -> Promise.resolve().then(打印C并setTimeout(D,0)).then(打印E) -> 同步打印 F，预测顺序。", "rootCause": "易误以为已 resolved 的 Promise.then 会立刻同步执行；实际仍须进微任务队列等当前同步调用栈清空。", "solution": "正确顺序 A F C E B D：同步栈(A,F) -> 清空微任务队列(C,E，期间注册 D) -> 下一轮宏任务(B,D)。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q22", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "故障场景", "difficulty": "中", "scenario": "对比 loop1: Promise.resolve().then(loop1) 与 loop2: setTimeout(loop2, 0) 在浏览器里的渲染与点击表现。", "rootCause": "浏览器渲染与输入事件在微任务队列彻底清空后才会执行；loop1 不断往当前轮微任务队列追加，队列永不空。", "solution": "loop1 导致页面彻底卡死/饿死；loop2 每次只调度下一轮宏任务，浏览器能在间隙正常渲染与响应点击。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q23", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "并发竞态", "difficulty": "中", "scenario": "async foo(): log(1) -> await new Promise(r => { log(2); r(); }) -> log(3)；调用 foo() 后 log(4)，预测顺序。", "rootCause": "易把 new Promise(executor) 当作异步微任务；实际上 executor 立刻同步执行，只有 await 后面的代码进微任务队列。", "solution": "正确顺序 1 2 4 3：1、2、4 均在同步调用栈内执行，3 作为 await continuation 在本轮微任务阶段执行。", "mastery": "需复习", "date": "2026-12-27"}, {"id": "Q24", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "架构权衡", "difficulty": "中", "scenario": "前端需计算 10 万条本地数据并实时刷新进度条，若写成 Promise.resolve().then(nextChunk) 递归分片，页面会怎样？", "rootCause": "微任务分片仍在同一轮渲染前连续跑完，浏览器没机会重绘进度条也无法响应点击。", "solution": "改用宏任务分片（setTimeout(0) / requestAnimationFrame / scheduler.yield()）让出主线程，或把 CPU 计算移入 Web Worker。", "mastery": "已掌握", "date": "2026-12-27"}];
+      const table = document.getElementById("q-table");
+      const tbody = document.getElementById("q-tbody");
+      const meta = document.getElementById("count-meta");
+      const statusEl = document.getElementById("status");
+      const collator = new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" });
+
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+
+      for (const tr of tbody.rows) {
+        const id = tr.dataset.id;
+        if (saved[id]) {
+          tr.dataset.mastery = saved[id];
+          const sel = tr.querySelector(".mastery-select");
+          sel.value = saved[id];
+          sel.className = "cell-select mastery-select m-" + saved[id];
+          tr.querySelector(".col-mastery").dataset.value = saved[id];
+        }
+      }
+
+      function applyFilter() {
+        const c = document.getElementById("f-concept").value;
+        const k = document.getElementById("f-kind").value;
+        const m = document.getElementById("f-mastery").value;
+        const q = document.getElementById("f-search").value.trim().toLowerCase();
+        let shown = 0;
+        for (const tr of tbody.rows) {
+          const ok =
+            (!c || tr.dataset.concept === c) &&
+            (!k || tr.dataset.kind === k) &&
+            (!m || tr.dataset.mastery === m) &&
+            (!q || tr.textContent.toLowerCase().includes(q));
+          tr.hidden = !ok;
+          if (ok) shown++;
+        }
+        meta.textContent = `${shown} / ${tbody.rows.length}`;
+        statusEl.textContent = `显示 ${shown} 题`;
+        if (typeof syncToggleBtn === "function") syncToggleBtn();
+      }
+
+      function sortBy(btn) {
+        const th = btn.closest("th");
+        const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+        for (const h of table.tHead.rows[0].cells) h.removeAttribute("aria-sort");
+        th.setAttribute("aria-sort", dir);
+        const idx = th.cellIndex;
+        const type = th.dataset.type || "text";
+        const factor = dir === "ascending" ? 1 : -1;
+        const rows = [...tbody.rows].sort((a, b) => {
+          const va = a.cells[idx].dataset.value ?? a.cells[idx].textContent.trim();
+          const vb = b.cells[idx].dataset.value ?? b.cells[idx].textContent.trim();
+          return factor * (type === "number" ? Number(va) - Number(vb) : collator.compare(va, vb));
+        });
+        for (const r of rows) {
+          if (typeof tbody.moveBefore === "function") tbody.moveBefore(r, null);
+          else tbody.appendChild(r);
+        }
+      }
+
+      table.addEventListener("command", (e) => { if (e.command === "--sort") sortBy(e.source); });
+      if (!("commandForElement" in HTMLButtonElement.prototype)) {
+        for (const b of table.tHead.querySelectorAll('button[command="--sort"]')) b.addEventListener("click", () => sortBy(b));
+      }
+
+      tbody.addEventListener("change", (e) => {
+        if (!e.target.classList.contains("mastery-select")) return;
+        const tr = e.target.closest("tr");
+        const v = e.target.value;
+        saved[tr.dataset.id] = v;
+        tr.dataset.mastery = v;
+        tr.querySelector(".col-mastery").dataset.value = v;
+        e.target.className = "cell-select mastery-select m-" + v;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+        applyFilter();
+      });
+
+      for (const id of ["f-concept", "f-kind", "f-mastery"]) {
+        document.getElementById(id).addEventListener("change", applyFilter);
+      }
+      document.getElementById("f-search").addEventListener("input", applyFilter);
+
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+      function syncToggleBtn() {
+        const visibleDetails = [...tbody.querySelectorAll("tr:not([hidden]) details.answer-box")];
+        const allOpen = visibleDetails.length > 0 && visibleDetails.every((d) => d.open);
+        toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
+        toggleAllBtn.textContent = allOpen ? "隐藏全部答案" : "显示全部答案";
+      }
+      toggleAllBtn.addEventListener("click", () => {
+        const shouldOpen = toggleAllBtn.getAttribute("aria-pressed") !== "true";
+        for (const d of tbody.querySelectorAll("tr:not([hidden]) details.answer-box")) {
+          d.open = shouldOpen;
+        }
+        syncToggleBtn();
+      });
+      tbody.addEventListener("toggle", (e) => {
+        if (e.target.matches?.("details.answer-box")) syncToggleBtn();
+      }, true);
+
+      const esc = (s) => {
+        s = String(s ?? "");
+        return (s.includes('"') || s.includes(",") || s.includes("\n")) ? '"' + s.replaceAll('"', '""') + '"' : s;
+      };
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const lines = [HEADERS.map(esc).join(",")];
+        for (const r of SEED) {
+          lines.push([r.id, r.rank, r.priority, r.category, r.concept, r.kind, r.difficulty, r.scenario, r.rootCause, r.solution, saved[r.id] || r.mastery, r.date].map(esc).join(","));
+        }
+        const url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" }));
+        const a = document.createElement("a");
+        a.href = url; a.download = "classic-cs-questions.csv"; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
