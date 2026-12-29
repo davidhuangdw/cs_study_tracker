@@ -131,20 +131,31 @@
   <section class="toolbar" aria-label="筛选">
     <select id="f-concept" class="filter-control" aria-label="按关联概念筛选">
       <option value="">全部关联概念</option>
+      <option value="DNS 解析与缓存">#1 DNS 解析与缓存</option>
+      <option value="TCP 三次握手/四次挥手与可靠传输">#2 TCP 三次握手/四次挥手与可靠传输</option>
+      <option value="TLS/SSL 握手与 HTTPS">#3 TLS/SSL 握手与 HTTPS</option>
       <option value="连接池、超时、重试与背压">#5 连接池、超时、重试与背压</option>
+      <option value="索引原理：B+ 树与聚簇/覆盖索引">#7 索引原理：B+ 树与聚簇/覆盖索引</option>
       <option value="MVCC 与行锁/间隙锁/死锁">#11 MVCC 与行锁/间隙锁/死锁</option>
       <option value="事件循环（Event Loop）、微任务与宏任务">#16 事件循环（Event Loop）、微任务与宏任务</option>
       <option value="幂等性设计与去重键">#18 幂等性设计与去重键</option>
       <option value="缓存穿透、击穿、雪崩与双写一致性">#22 缓存穿透、击穿、雪崩与双写一致性</option>
+      <option value="消息队列语义（最多/至少/恰好一次）">#23 消息队列语义（最多/至少/恰好一次）</option>
+      <option value="IO 多路复用（epoll / kqueue）">#26 IO 多路复用（epoll / kqueue）</option>
+      <option value="Session/Cookie、JWT 与 Token 吊销">#33 Session/Cookie、JWT 与 Token 吊销</option>
+      <option value="同源策略（SOP）与 CORS 预检">#34 同源策略（SOP）与 CORS 预检</option>
     </select>
     <select id="f-kind" class="filter-control" aria-label="按问题类型筛选">
       <option value="">全部问题类型</option>
       <option value="API契约">API契约</option>
       <option value="一致性">一致性</option>
+      <option value="安全与攻击">安全与攻击</option>
       <option value="并发竞态">并发竞态</option>
+      <option value="性能与扩展">性能与扩展</option>
       <option value="故障场景">故障场景</option>
       <option value="架构权衡">架构权衡</option>
       <option value="死锁">死锁</option>
+      <option value="设计原理">设计原理</option>
     </select>
     <select id="f-mastery" class="filter-control" aria-label="按掌握情况筛选">
       <option value="">全部掌握情况</option>
@@ -154,7 +165,7 @@
     </select>
     <input type="search" id="f-search" class="filter-control search-input" placeholder="搜索场景 / 根因 / 解法…" aria-label="搜索">
     <button type="button" class="btn" id="toggle-all-btn" aria-pressed="false">显示全部答案</button>
-    <span class="meta" id="count-meta">24 / 24</span>
+    <span class="meta" id="count-meta">60 / 60</span>
   </section>
 
   <div tabindex="0" role="region" aria-labelledby="cap" class="table-wrapper">
@@ -295,7 +306,7 @@
           </td>
           <td class="col-date" data-value="2026-12-26">2026-12-26</td>
         </tr>
-        <tr data-id="Q06" data-pri="P0" data-concept="幂等性设计与去重键" data-kind="API契约" data-mastery="需复习">
+        <tr data-id="Q06" data-pri="P0" data-concept="幂等性设计与去重键" data-kind="API契约" data-mastery="已掌握">
           <td class="col-id" data-value="Q06">Q06</td>
           <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
           <td class="col-concept" data-value="018"><strong>#18</strong> 幂等性设计与去重键</td>
@@ -314,10 +325,10 @@
               <div class="answer-body">前端显式提示 loading，变更业务意图必须换新 key；后端硬防线：存 request_hash（请求体摘要），同 key 不同摘要直接拒 409/422。</div>
             </details>
           </td>
-          <td class="col-mastery" data-value="需复习">
-            <select class="cell-select mastery-select m-需复习" aria-label="Q06 掌握情况"><option value="未作答">未作答</option><option value="需复习" selected>需复习</option><option value="已掌握">已掌握</option></select>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q06 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
           </td>
-          <td class="col-date" data-value="2026-12-26">2026-12-26</td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
         </tr>
         <tr data-id="Q07" data-pri="P0" data-concept="MVCC 与行锁/间隙锁/死锁" data-kind="死锁" data-mastery="已掌握">
           <td class="col-id" data-value="Q07">Q07</td>
@@ -511,7 +522,7 @@
           </td>
           <td class="col-date" data-value="2026-12-27">2026-12-27</td>
         </tr>
-        <tr data-id="Q15" data-pri="P0" data-concept="缓存穿透、击穿、雪崩与双写一致性" data-kind="故障场景" data-mastery="需复习">
+        <tr data-id="Q15" data-pri="P0" data-concept="缓存穿透、击穿、雪崩与双写一致性" data-kind="故障场景" data-mastery="已掌握">
           <td class="col-id" data-value="Q15">Q15</td>
           <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
           <td class="col-concept" data-value="022"><strong>#22</strong> 缓存穿透、击穿、雪崩与双写一致性</td>
@@ -530,10 +541,10 @@
               <div class="answer-body">前置布隆过滤器（极小内存判断“一定不存在”）+ 接口限流/异常空值频率检测 + 缩短空值 TTL + 参数格式校验。</div>
             </details>
           </td>
-          <td class="col-mastery" data-value="需复习">
-            <select class="cell-select mastery-select m-需复习" aria-label="Q15 掌握情况"><option value="未作答">未作答</option><option value="需复习" selected>需复习</option><option value="已掌握">已掌握</option></select>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q15 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
           </td>
-          <td class="col-date" data-value="2026-12-27">2026-12-27</td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
         </tr>
         <tr data-id="Q16" data-pri="P0" data-concept="连接池、超时、重试与背压" data-kind="故障场景" data-mastery="已掌握">
           <td class="col-id" data-value="Q16">Q16</td>
@@ -751,6 +762,870 @@
           </td>
           <td class="col-date" data-value="2026-12-27">2026-12-27</td>
         </tr>
+        <tr data-id="Q25" data-pri="P0" data-concept="IO 多路复用（epoll / kqueue）" data-kind="性能与扩展" data-mastery="已掌握">
+          <td class="col-id" data-value="Q25">Q25</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="026"><strong>#26</strong> IO 多路复用（epoll / kqueue）</td>
+          <td class="col-kind" data-value="性能与扩展"><span class="chip">性能与扩展</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">10 万个并发 TCP 长连接里只有几十个活跃时，select/poll 性能急剧退化，而 epoll 仍能稳定保持低延迟，内核底层差异在哪？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">select/poll 每次调用都要全量拷贝 fd 集合（select 位图常见上限 1024 且原地改写）并在内核/用户态 O(n) 扫全量；易误以为 epoll 通过共享内存返回且复杂度是严格 O(1)。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">epoll 用 epoll_ctl 在红黑树维护注册 fd（O(log n)），注册时挂 socket 回调；网卡收包中断把节点写入 rdlist，epoll_wait 只把就绪的 k 个事件拷回用户态，开销为 O(k)（io_uring 才用共享环缓冲）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q25 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q26" data-pri="P0" data-concept="IO 多路复用（epoll / kqueue）" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q26">Q26</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="026"><strong>#26</strong> IO 多路复用（epoll / kqueue）</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">epoll ET 模式下 socket 收到 10KB 数据，业务只 read() 了 4KB 就回到 epoll_wait 等待，且客户端发完后在等服务端响应。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">ET 只在状态从未就绪变为就绪（新数据到达）时通知一次，接收缓冲区剩余 6KB 不会再触发事件。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">ET 必须循环调用 read() 直到返回 EAGAIN 或对端关闭，确保缓冲区读干后再返回 epoll_wait。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q26 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q27" data-pri="P0" data-concept="IO 多路复用（epoll / kqueue）" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q27">Q27</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="026"><strong>#26</strong> IO 多路复用（epoll / kqueue）</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">epoll ET 模式按规范写了 while 循环读干数据，但忘了给 socket 设置 O_NONBLOCK；客户端发来 10KB 后等待响应。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">默认阻塞 socket 在缓冲区空时 read() 会让线程休眠；循环读完 10KB 后再次 read() 阻塞，导致客户端与服务端互等死锁，并卡死整个事件循环线程饿死所有连接。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">ET（及一般 Reactor 事件循环）的 socket 必须设置 O_NONBLOCK，循环读到 errno == EAGAIN/EWOULDBLOCK 时立即退出交回事件循环。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q27 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q28" data-pri="P0" data-concept="IO 多路复用（epoll / kqueue）" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q28">Q28</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="026"><strong>#26</strong> IO 多路复用（epoll / kqueue）</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">LT 模式下写网关时，在 epoll_ctl(ADD) 中常驻注册 EPOLLIN | EPOLLOUT，服务刚启动几乎无流量但单核 CPU 飙到 100%。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">socket 发送缓冲区默认存在空闲空间，“可写”条件几乎永远成立，LT 模式下 epoll_wait 每次立刻返回 EPOLLOUT 造成忙等空转。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">写数据时先直接 write()，仅当返回部分写入或 EAGAIN（发送缓冲区满）时才通过 epoll_ctl(MOD) 临时注册 EPOLLOUT，待写缓冲排空后立即摘除。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q28 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q29" data-pri="P0" data-concept="IO 多路复用（epoll / kqueue）" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q29">Q29</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="026"><strong>#26</strong> IO 多路复用（epoll / kqueue）</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">基于 epoll ET 模式的单线程 API 网关服务 5 万连接，其中 1 个客户端持续以极高带宽上传大文件，导致其余连接全部卡顿超时。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">为了读干缓冲区而无上限执行 while(read() &gt; 0)，高速连接持续占满事件循环线程，饿死其他就绪连接。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">设单轮读配额（read budget，如每次最多读 64KB）后主动让出并重排/重触发该 fd，结合限流/请求体上限与多 worker（SO_REUSEPORT）隔离负载。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q29 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q30" data-pri="P0" data-concept="同源策略（SOP）与 CORS 预检" data-kind="安全与攻击" data-mastery="已掌握">
+          <td class="col-id" data-value="Q30">Q30</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="034"><strong>#34</strong> 同源策略（SOP）与 CORS 预检</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">evil.com 用 fetch POST bank.com/transfer（无自定义头、Content-Type: application/x-www-form-urlencoded、credentials: &#x27;include&#x27;），bank.com 未配任何 CORS 响应头。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">该请求满足“简单请求”条件，浏览器不发 OPTIONS 预检，直接携带 Cookie 发出 POST；SOP 只阻止 JS 读取响应体，不阻止写操作到达后端。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">后端转账等写操作照样会执行，必须靠 CSRF Token / SameSite Cookie / Origin 校验与鉴权防护，绝不能把 CORS 当作防 CSRF 或服务端鉴权手段。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q30 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q31" data-pri="P0" data-concept="同源策略（SOP）与 CORS 预检" data-kind="设计原理" data-mastery="已掌握">
+          <td class="col-id" data-value="Q31">Q31</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="034"><strong>#34</strong> 同源策略（SOP）与 CORS 预检</td>
+          <td class="col-kind" data-value="设计原理"><span class="chip">设计原理</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">为什么 Content-Type 为 form-urlencoded/multipart/text-plain 的 POST 不发预检，而换成 application/json、自定义头或 PUT/DELETE 就必须先发 OPTIONS 预检？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">历史兼容性：HTML &lt;form&gt; 诞生起就能跨域发送这 3 类 POST，加预检会破坏老网站；而 JSON/自定义头/PUT/DELETE 过去无法由 HTML 跨域发出，老服务器默认其来自可信同源。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">非简单请求由浏览器先发 OPTIONS 预检确认服务器明确授权对应 Origin、Method 与 Headers 后，再发送真实请求。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q31 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q32" data-pri="P0" data-concept="同源策略（SOP）与 CORS 预检" data-kind="安全与攻击" data-mastery="已掌握">
+          <td class="col-id" data-value="Q32">Q32</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="034"><strong>#34</strong> 同源策略（SOP）与 CORS 预检</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">后端同时返回 Access-Control-Allow-Origin: * 与 Access-Control-Allow-Credentials: true，试图让跨域 fetch 带 Cookie 正常工作。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">若规范允许二者并存，任意站点 evil.com 都能携带受害者 Cookie 发起请求并直接读走私密响应体（余额/用户信息/CSRF Token），彻底击穿同源策略。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">浏览器规范硬性拒绝 * 与 Credentials: true 并存；带凭证跨域时必须返回精确匹配的单一 Origin。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q32 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q33" data-pri="P0" data-concept="同源策略（SOP）与 CORS 预检" data-kind="安全与攻击" data-mastery="已掌握">
+          <td class="col-id" data-value="Q33">Q33</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="034"><strong>#34</strong> 同源策略（SOP）与 CORS 预检</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">为了绕过 * 与 Credentials: true 报错，后端直接把请求头 req.headers.origin 原样写入 Access-Control-Allow-Origin 并开启 Allow-Credentials: true，未做校验。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">无校验回显 Origin 等效于允许任意站点带凭证读取隐私数据；使用 includes 或漏锚点正则也会被 evil-shop.com、shop.com.evil.com 绕过。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">使用精确白名单（scheme+host+port 全等）校验 Origin 后再回显，并配合 Vary: Origin 响应头。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q33 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q34" data-pri="P0" data-concept="同源策略（SOP）与 CORS 预检" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q34">Q34</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="034"><strong>#34</strong> 同源策略（SOP）与 CORS 预检</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">web.shop.com 与 admin.shop.com 跨域带 Cookie 调 api.shop.com（POST JSON + X-Trace-Id）：A) 每次请求前都多发 OPTIONS 延迟翻倍；B) admin.shop.com 偶发报 ACAO 不匹配，清 CDN 缓存后恢复。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">A) 未缓存预检响应结果；B) 响应缺少 Vary: Origin，CDN/反代把 web.shop.com 命中的响应头 ACAO: https://web.shop.com 缓存并错发给了 admin.shop.com。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">A) OPTIONS 响应加上 Access-Control-Max-Age（注意浏览器有上限，如 Chrome 约 2 小时）或改为同源反代 /api 消除跨域；B) 响应头增加 Vary: Origin 并确保 CDN 按 Origin 区分缓存键（私有认证响应本身也应避免公共缓存）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q34 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q35" data-pri="P0" data-concept="索引原理：B+ 树与聚簇/覆盖索引" data-kind="性能与扩展" data-mastery="已掌握">
+          <td class="col-id" data-value="Q35">Q35</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="007"><strong>#7</strong> 索引原理：B+ 树与聚簇/覆盖索引</td>
+          <td class="col-kind" data-value="性能与扩展"><span class="chip">性能与扩展</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">InnoDB 表主键从自增 BIGINT(8B) 改为随机 UUIDv4(36B 字符串)，且表上有 5 个二级索引；千万行后写入 TPS 暴跌且磁盘占用激增。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">聚簇索引按主键排序，随机 UUID 破坏末尾顺序写，触发随机 IO、频繁页分裂与页内碎片；同时 36B 主键让内层节点 fanout 下降、树高增加，且每个二级索引叶子都保存主键，导致 5 个二级索引一起膨胀。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">保留内部自增 BIGINT 主键 + 对外唯一业务号，或改用时间有序的 UUIDv7/Snowflake（并优先 BINARY(16) 存储）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q35 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q36" data-pri="P0" data-concept="索引原理：B+ 树与聚簇/覆盖索引" data-kind="性能与扩展" data-mastery="已掌握">
+          <td class="col-id" data-value="Q36">Q36</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="007"><strong>#7</strong> 索引原理：B+ 树与聚簇/覆盖索引</td>
+          <td class="col-kind" data-value="性能与扩展"><span class="chip">性能与扩展</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">orders 表有 idx_user_created(user_id, created_at)，但 SELECT * FROM orders WHERE user_id=100 ORDER BY created_at DESC LIMIT 1000000, 10 仍耗时数秒。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">LIMIT offset, N 会先扫描 100 万零 10 条并逐一回表取整行，再丢弃前 100 万条，产生百万次随机回表 IO。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">改用延迟关联（先在二级索引覆盖查出 10 个 id 再回表取整行，降为 10 次回表），或改用复合游标分页 WHERE (created_at, id) &lt; (?, ?) 避免同一时间戳下重复/漏行。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q36 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q37" data-pri="P0" data-concept="索引原理：B+ 树与聚簇/覆盖索引" data-kind="设计原理" data-mastery="已掌握">
+          <td class="col-id" data-value="Q37">Q37</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="007"><strong>#7</strong> 索引原理：B+ 树与聚簇/覆盖索引</td>
+          <td class="col-kind" data-value="设计原理"><span class="chip">设计原理</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">联合索引 idx(a, b, c) 下，为什么 WHERE a=1 AND c=3 中的 c 无法二分定位？WHERE a&gt;1 AND b=2 AND c=3 又如何走索引？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">联合索引严格按 (a, b, c) 字典序排列：跳过了 b 时，相同 a 下的 c 并非整体有序；a 使用范围查询后，b 和 c 在整个范围区间内也不再全局有序。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">两者均只能靠前导列做区间定位（a=1 或 a&gt;1），后续条件只能靠索引下推（ICP）在索引层过滤减少回表，或调整列顺序匹配高频查询。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q37 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-28">2026-12-28</td>
+        </tr>
+        <tr data-id="Q38" data-pri="P0" data-concept="索引原理：B+ 树与聚簇/覆盖索引" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q38">Q38</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="007"><strong>#7</strong> 索引原理：B+ 树与聚簇/覆盖索引</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">区分易混概念：B+ 树相比 B 树多出的核心优势是什么？以及“覆盖索引”和“最左前缀原则”各自指什么？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">易将“覆盖索引”（所查列全在索引内、0 回表）误表述为“最左前缀”（联合索引前导列有序可复用前缀）。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">B+ 树非叶子不存数据（单页存更多 key、树更矮）且叶子双向链表相连（范围扫描无需回溯上层）；覆盖索引=查询所需列全部包含在索引中免回表；最左前缀=联合索引按列顺序排序，查询从最左连续匹配才能二分定位。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q38 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q39" data-pri="P0" data-concept="索引原理：B+ 树与聚簇/覆盖索引" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q39">Q39</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="007"><strong>#7</strong> 索引原理：B+ 树与聚簇/覆盖索引</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">5000 万行 orders 表高频查询：SELECT id,user_id,status,amount,created_at FROM orders WHERE user_id=? AND status IN (&#x27;PAID&#x27;,&#x27;SHIPPED&#x27;) ORDER BY created_at DESC LIMIT 20，如何排联合索引列顺序？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">若建 (user_id, status, created_at DESC)，IN 把查询拆成两个 status 分支，各分支内有序但跨分支不全局有序，容易触发 Using filesort。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">典型分布（PAID/SHIPPED 占比高）优先 (user_id, created_at DESC, status[, amount])，按时间倒序扫并顺带过滤 status，凑满 20 条即停且免 filesort；若大量最新记录为其他状态导致扫描过长，可保留 (user_id, status, created_at DESC) 并改写为两个 LIMIT 20 的 UNION ALL 再归并 top 20。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q39 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q40" data-pri="P0" data-concept="Session/Cookie、JWT 与 Token 吊销" data-kind="安全与攻击" data-mastery="已掌握">
+          <td class="col-id" data-value="Q40">Q40</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="033"><strong>#33</strong> Session/Cookie、JWT 与 Token 吊销</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">JWT 的 Header.Payload.Signature 里放了用户手机号或内部权限字段，无服务端密钥的人能否看到？如果篡改 Payload 里的 role 为 admin 会怎样？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">易把 JWT 误以为加密或哈希存储；实际默认 JWS 的 Header/Payload 只是 Base64URL 明文编码，无任何机密性。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">绝不在 JWT Payload 放密码或敏感隐私（需要加密须用 JWE）；服务端靠对 Header.Payload 重新验签（HS256/RS256）识破篡改，校验的是完整性而非解密。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q40 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q41" data-pri="P0" data-concept="Session/Cookie、JWT 与 Token 吊销" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q41">Q41</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="033"><strong>#33</strong> Session/Cookie、JWT 与 Token 吊销</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">使用 7 天有效期的纯无状态 JWT，产品要求退出登录、改密码、封号必须快速生效；如果每个 API 请求都查 DB/Redis 对比 token_version 会有什么矛盾？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">每请求查中心状态存储让 JWT 退化为有状态 Session，失去无状态免查库的核心收益。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">拆成短命 Access Token（5–15 分钟，无状态 JWT 只验签）+ 长命 Refresh Token（7–30 天，DB/Redis 有状态可吊销）；高危场景可再叠 Redis jti 黑名单（TTL=剩余有效期）或带失效广播的本地 token_version 缓存。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q41 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q42" data-pri="P0" data-concept="Session/Cookie、JWT 与 Token 吊销" data-kind="安全与攻击" data-mastery="需复习">
+          <td class="col-id" data-value="Q42">Q42</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="033"><strong>#33</strong> Session/Cookie、JWT 与 Token 吊销</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">浏览器端存储 Token：对比 localStorage 与 HttpOnly+Secure+SameSite=Lax Cookie 在 XSS 和 CSRF 下的风险，以及 SameSite=Lax 的边界陷阱。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">localStorage 对 JS 完全可见，XSS 可直接窃取 Token 离线永久滥用（但免疫 CSRF）；且易误以为 SameSite=Lax 会拦截所有跨站请求。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">高安全 Web 应用优先将 Refresh Token 存入 HttpOnly+Secure+SameSite=Lax Cookie（防 JS 窃取本体+防跨站写请求；防 XSS 仍靠转义/CSP）。注意 Lax 在跨站顶层 GET 导航时仍带 Cookie，严禁 GET 做写操作（需完全拦截用 Strict）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="需复习">
+            <select class="cell-select mastery-select m-需复习" aria-label="Q42 掌握情况"><option value="未作答">未作答</option><option value="需复习" selected>需复习</option><option value="已掌握">已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q43" data-pri="P0" data-concept="Session/Cookie、JWT 与 Token 吊销" data-kind="安全与攻击" data-mastery="需复习">
+          <td class="col-id" data-value="Q43">Q43</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="033"><strong>#33</strong> Session/Cookie、JWT 与 Token 吊销</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">采用短命 Access Token + 长命 Refresh Token（HttpOnly Cookie + 后端存储），攻击者盗走 RT1，现在真用户与攻击者都拿 RT1 来刷新，如何察觉泄露并止损？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">若仅让 RT1 一次性失效而不追踪已用记录，攻击者先用 RT1 换出 RT2 后，真用户刷新失败只会重登，攻击者手里的 RT2 仍能继续潜伏 14 天。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">实施 Refresh Token Rotation + Reuse Detection：每次刷新换新票并标记旧票所属 token family；一旦检测到已使用过的 RT1 再次被提交，立即吊销整条家族链（含 RT2）强制双方重登。前端多标签页并发刷新需配合 single-flight 锁或极短宽限窗防误杀。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="需复习">
+            <select class="cell-select mastery-select m-需复习" aria-label="Q43 掌握情况"><option value="未作答">未作答</option><option value="需复习" selected>需复习</option><option value="已掌握">已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q44" data-pri="P0" data-concept="消息队列语义（最多/至少/恰好一次）" data-kind="一致性" data-mastery="已掌握">
+          <td class="col-id" data-value="Q44">Q44</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="023"><strong>#23</strong> 消息队列语义（最多/至少/恰好一次）</td>
+          <td class="col-kind" data-value="一致性"><span class="chip">一致性</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">订单服务需同时“往 MySQL 写入订单”与“向 MQ 发送 OrderCreated”；无论先发 MQ 再写 DB，还是先写 DB 再发 MQ，中间崩溃会出什么故障？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">数据库与 MQ 分属不同系统，无原子事务边界；先发 MQ 再写 DB 崩溃会产生幽灵消息（下游收到不存在的订单），先写 DB 再发 MQ 崩溃会丢消息（下游永远不知订单已建）。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">采用 Transactional Outbox：业务写入与待发消息同处一个本地 DB 事务原子提交，由后台 Relay/CDC 轮询或订阅 Binlog 可靠投递到 MQ（带唯一 msg_id）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q44 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q45" data-pri="P0" data-concept="消息队列语义（最多/至少/恰好一次）" data-kind="一致性" data-mastery="已掌握">
+          <td class="col-id" data-value="Q45">Q45</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="023"><strong>#23</strong> 消息队列语义（最多/至少/恰好一次）</td>
+          <td class="col-kind" data-value="一致性"><span class="chip">一致性</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">一次拉取 offset 100..199，对比 3 种提交时机在崩溃时的后果：1) 定时 auto-commit；2) 先 ack 再执行；3) 先执行提交 DB 再 ack。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">auto-commit 在未处理完就提交会丢消息（若已处理完未到提交周期崩溃则还会重复消费）；先 ack 再执行崩溃会漏执行（At-Most-Once）；先提交 DB 再 ack 在 ack 前崩溃会重复投递（At-Least-Once）。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">禁用 auto-commit，严格采用“先完成业务写入与幂等记录提交 DB，最后再手动 ack”，并在消费端按 msg_id / 业务唯一键去重实现 Effectively-Once。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q45 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q46" data-pri="P0" data-concept="消息队列语义（最多/至少/恰好一次）" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q46">Q46</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="023"><strong>#23</strong> 消息队列语义（最多/至少/恰好一次）</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">Kafka 单分区按“处理完才 ack”顺序消费时，上游误发格式非法消息 105，每次解析都抛异常不提交 offset。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">永久失败的毒丸消息（Poison Pill）无限重试引发分区队头阻塞（Head-of-Line Blocking），lag 飙升并饿死 106 之后所有正常消息。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">区分瞬态与永久错误：瞬态错误走带上限指数退避重试（可投递独立 Retry Topic 不堵主分区）；超限或不可重试错误写入死信队列（DLQ）+ 报警供人工排查重放，然后 commit 105 的 offset 放行后续消息。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q46 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q47" data-pri="P0" data-concept="消息队列语义（最多/至少/恰好一次）" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q47">Q47</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="023"><strong>#23</strong> 消息队列语义（最多/至少/恰好一次）</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">链路为 订单(MySQL) -&gt; MQ -&gt; 通知服务 -&gt; 不支持 req-id 去重的外部短信商 API；调用超时时 MQ 能否独自保证恰好发一次短信？如何取舍？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">跨越不支持幂等去重的外部网络边界时，无法区分“对方未收到”与“对方已执行但回包丢失”（两军问题），任何 MQ 都无法独自实现端到端 Exactly-Once。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">能做的是 Outbox + 消费端记录已发状态尽量防重；对最后 0.01% 的不确定窗口按业务破坏性取舍：通知类可选择宁可偶发重发（At-Least-Once），不可逆资金/扣款类必须挂起 PENDING 等待对账/人工介入，严禁盲目重试。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q47 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q48" data-pri="P0" data-concept="TCP 三次握手/四次挥手与可靠传输" data-kind="设计原理" data-mastery="已掌握">
+          <td class="col-id" data-value="Q48">Q48</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="002"><strong>#2</strong> TCP 三次握手/四次挥手与可靠传输</td>
+          <td class="col-kind" data-value="设计原理"><span class="chip">设计原理</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">为什么 TCP 建连需要三次握手（不能两次），而关闭连接需要四次挥手？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">两次握手无法让服务端确认自己的发送通道和客户端的接收通道正常（也防不住历史滞留 SYN 误开新连接）；TCP 全双工，对端收到 FIN 时可能仍有未发完的数据。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">三次握手合并了服务端的 SYN+ACK；四次挥手让双方各自独立发送 FIN 停止本方向写入，数据发完后再各自收尾。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q48 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q49" data-pri="P0" data-concept="TCP 三次握手/四次挥手与可靠传输" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q49">Q49</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="002"><strong>#2</strong> TCP 三次握手/四次挥手与可靠传输</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">网关每秒建 3000 个短连接调下游，本机堆积 5 万个 TIME_WAIT 并报 Cannot assign requested address；TIME_WAIT 在哪一端、为何要等 2MSL？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">TIME_WAIT 在主动关闭方（发出末次 ACK 的一方）。若立刻释放：1) 末次 ACK 丢失时无法响应对方重发的 FIN（易误回 RST）；2) 迷途旧数据包/旧 RST 可能落入同四元组新连接造成数据污染或误断连。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">不要企图跳过 TIME_WAIT 或盲目启用已被 Linux 4.12+ 移除的 tcp_tw_recycle；治本解法是启用 HTTP Keep-Alive / RPC 长连接池复用（辅助扩大临时端口范围或水平扩展）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q49 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q50" data-pri="P0" data-concept="TCP 三次握手/四次挥手与可靠传输" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q50">Q50</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="002"><strong>#2</strong> TCP 三次握手/四次挥手与可靠传输</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">后端服务器监控出现几万个 CLOSE_WAIT 连接并耗尽 fd，调大系统参数能解决吗？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">CLOSE_WAIT 出现在被动关闭方：收到对方 FIN 并回完 ACK 后，本端业务代码一直未调用 close() 发送自己的 FIN（如漏 defer conn.Close()/resp.Body.Close()、异常分支泄漏或线程卡死）。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">属于应用层资源泄漏 Bug，调 sysctl 无效；排查代码连接释放路径并确保 finally/defer 必关，配合超时与连接池。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q50 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q51" data-pri="P0" data-concept="TCP 三次握手/四次挥手与可靠传输" data-kind="性能与扩展" data-mastery="需复习">
+          <td class="col-id" data-value="Q51">Q51</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="002"><strong>#2</strong> TCP 三次握手/四次挥手与可靠传输</td>
+          <td class="col-kind" data-value="性能与扩展"><span class="chip">性能与扩展</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">内网 RPC 的 RTT &lt; 1ms，但每次发送几十字节小请求时，P99 延迟整齐地卡在 40ms 左右。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">不是网络拥塞：发送端开启 Nagle 算法攒小包等前一个 ACK，接收端开启 Delayed ACK（Linux 默认约 40ms，Windows 约 200ms）想捎带确认，双方互等形成固定 40ms 延迟尖刺。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">对低延迟 RPC/交互式连接开启 TCP_NODELAY 禁用 Nagle 算法（或一次性 writev/合并写完整请求帧）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="需复习">
+            <select class="cell-select mastery-select m-需复习" aria-label="Q51 掌握情况"><option value="未作答">未作答</option><option value="需复习" selected>需复习</option><option value="已掌握">已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q52" data-pri="P0" data-concept="TCP 三次握手/四次挥手与可靠传输" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q52">Q52</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="002"><strong>#2</strong> TCP 三次握手/四次挥手与可靠传输</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">TCP 发送端同时维护 rwnd 和 cwnd 两个窗口，实际发送上限怎么决定？各自保护谁？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">混淆流量控制与拥塞控制会导致把“接收端处理慢”误判为“网络丢包/拥塞”。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">在途未确认字节上限 = min(rwnd, cwnd)：rwnd（流量控制）保护接收端缓冲区不溢出；cwnd（拥塞控制）保护中间网络不过载（含建连慢启动阶段限制初始速率）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q52 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q53" data-pri="P0" data-concept="TLS/SSL 握手与 HTTPS" data-kind="安全与攻击" data-mastery="已掌握">
+          <td class="col-id" data-value="Q53">Q53</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="003"><strong>#3</strong> TLS/SSL 握手与 HTTPS</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">中间人花钱买了受信任 CA 签发的 evil.com 合法证书，在用户访问 bank.com 时递出该证书；浏览器靠什么拦下？复制 bank.com 的公开真证书又为何不行？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">只知道“有证书链”容易忽略域名绑定与私钥所有权证明两步校验。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">CA 签名绑定了域名(SAN)+公钥+有效期，浏览器校验 SAN 与目标域名不匹配即拒；复制公开证书也无用，握手时服务端必须用匹配私钥做签名证明（CertificateVerify）。根证书预置在 OS/浏览器信任库。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q53 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q54" data-pri="P0" data-concept="TLS/SSL 握手与 HTTPS" data-kind="安全与攻击" data-mastery="已掌握">
+          <td class="col-id" data-value="Q54">Q54</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="003"><strong>#3</strong> TLS/SSL 握手与 HTTPS</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">间谍录下了去年的 TLS 流量；一年后服务器长期私钥意外泄露，静态 RSA 与 ECDHE（TLS 1.3 强制）分别还能否解密历史流量？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">静态 RSA 直接用长期私钥加密/解密会话对称密钥，一旦长期私钥泄露，历史全部录音可被离线解密。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">ECDHE 每次握手临时生成公私钥协商会话密钥并随即销毁临时私钥，长期私钥仅负责签名防冒充；长期私钥泄露不影响过去密文（前向保密 PFS）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q54 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q55" data-pri="P0" data-concept="TLS/SSL 握手与 HTTPS" data-kind="安全与攻击" data-mastery="已掌握">
+          <td class="col-id" data-value="Q55">Q55</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="003"><strong>#3</strong> TLS/SSL 握手与 HTTPS</td>
+          <td class="col-kind" data-value="安全与攻击"><span class="chip">安全与攻击</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">为什么 TLS 1.3 的 0-RTT 数据怕重放攻击，而非 0-RTT（1-RTT/2-RTT）握手里的请求不需要额外担心跨连接重放？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">0-RTT 在服务器给出任何新鲜随机数前就用旧 PSK 票据加密发出请求，攻击者可原样复制重发到同集群节点使服务端重复解密执行。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">1-RTT/2-RTT 先由双方交换新鲜随机数（与临时 key_share）推导全新会话密钥，连接内每条记录又有递增序号，跨连接重放直接解密/AEAD 验签失败；0-RTT 仅可放安全只读或已幂等请求（服务端不接受时回 425 Too Early）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q55 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q56" data-pri="P0" data-concept="TLS/SSL 握手与 HTTPS" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q56">Q56</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="003"><strong>#3</strong> TLS/SSL 握手与 HTTPS</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">新域名上线后 Chrome 访问正常，但 curl / Go / Java 等后端客户端报错 unable to get local issuer certificate。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">服务端 TLS 配置只放了叶子证书，漏配中间 CA 证书（Intermediate CA）；Chrome 会靠本地缓存或证书内 AIA 字段自动补拉中间证书，严格客户端不会。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">服务端统一配置完整证书链 fullchain.pem（叶子证书在前、中间证书在后，无需根证书）。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q56 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q57" data-pri="P0" data-concept="TLS/SSL 握手与 HTTPS" data-kind="性能与扩展" data-mastery="已掌握">
+          <td class="col-id" data-value="Q57">Q57</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="003"><strong>#3</strong> TLS/SSL 握手与 HTTPS</td>
+          <td class="col-kind" data-value="性能与扩展"><span class="chip">性能与扩展</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">跨地区新建 HTTPS 连接耗时 3 RTT（1 TCP + 2 TLS），有哪些最直接的优化手段？</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">使用老版本 TLS 1.2 且每次请求新建短连接，反复支付完整握手延迟。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">升级 TLS 1.3（降至 1-RTT）；启用 Keep-Alive / HTTP/2 / 连接池复用（后续 0 握手开销）；安全/幂等请求可用 Session Resumption 或 0-RTT；通过 CDN 边缘节点就近终结 TLS 缩短物理 RTT。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q57 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q58" data-pri="P0" data-concept="DNS 解析与缓存" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q58">Q58</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="001"><strong>#1</strong> DNS 解析与缓存</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">DNS 权威 TTL 早已改为 60s，切流到新 IP B 已过去 3 小时，但 Nginx 反代、Java 进程及 Keep-Alive 客户端仍持续请求旧 IP A。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">除了部分运营商缓存忽略 TTL 外：长连接池复用已有 TCP socket 不会重新查 DNS；Nginx 静态 proxy_pass 只在启动/reload 解析一次；JVM 内置 networkaddress.cache.ttl（特定策略下甚至永久 -1）。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">连接池设 MaxConnLifetime 或旧节点优雅断连；Nginx 配 resolver 并用变量形式 proxy_pass 触发按 TTL 重解析；合理配置 JVM DNS 缓存 TTL。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q58 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q59" data-pri="P0" data-concept="DNS 解析与缓存" data-kind="故障场景" data-mastery="已掌握">
+          <td class="col-id" data-value="Q59">Q59</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="001"><strong>#1</strong> DNS 解析与缓存</td>
+          <td class="col-kind" data-value="故障场景"><span class="chip">故障场景</span></td>
+          <td class="col-diff" data-value="2"><span class="chip diff-高">高</span></td>
+          <td class="col-text">K8s Pod 访问 api.stripe.com 等外部域名（2 个点）时偶发精准卡顿 5s；默认 resolv.conf 有 3 个 search 后缀和 options ndots:5。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">ndots:5 使域名先依次拼 3 个内网后缀并并发发 A+AAAA UDP 查询（共 3×2+2=8 次）；高并发下 Linux conntrack 处理同源端口并发 UDP 竞态丢包，触发 glibc 默认 timeout:5 重试。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">外部域名末尾加 &#x27;.&#x27;（FQDN 绝对域名，而非 &#x27;/&#x27;）；调低 Pod ndots:2；加 options single-request-reopen；或部署 NodeLocal DNSCache。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q59 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
+        <tr data-id="Q60" data-pri="P0" data-concept="DNS 解析与缓存" data-kind="架构权衡" data-mastery="已掌握">
+          <td class="col-id" data-value="Q60">Q60</td>
+          <td class="col-pri" data-value="0"><span class="badge pri-p0">P0</span></td>
+          <td class="col-concept" data-value="001"><strong>#1</strong> DNS 解析与缓存</td>
+          <td class="col-kind" data-value="架构权衡"><span class="chip">架构权衡</span></td>
+          <td class="col-diff" data-value="1"><span class="chip diff-中">中</span></td>
+          <td class="col-text">将线上高活域名 api.example.com（当前 DNS TTL=86400s）从 1.1.1.1 迁到 2.2.2.2，要求尽量不中断且出问题能分钟级回滚。</td>
+          <td class="col-text muted col-answer">
+            <details class="answer-box">
+              <summary>查看根因</summary>
+              <div class="answer-body">若提前把未上线的 2.2.2.2 加进 DNS 双记录，一半流量会被打挂；若直接覆盖记录，受 24h 旧 TTL 缓存影响无法快速回滚且流量长期撕裂。</div>
+            </details>
+          </td>
+          <td class="col-text col-answer">
+            <details class="answer-box">
+              <summary>查看解法</summary>
+              <div class="answer-body">1) 提前 ≥24h 只把 TTL 从 86400s 降到 60s（IP 仍指向已在线的 1.1.1.1），等满 24h 让全球旧缓存过期；2) 确认 2.2.2.2 完全就绪后切 DNS（回滚也仅分钟级）；3) 保活 1.1.1.1 数小时至流量归零（兼容无视 TTL 的缓存/长连接）再下线；4) 稳定后调回正常 TTL。</div>
+            </details>
+          </td>
+          <td class="col-mastery" data-value="已掌握">
+            <select class="cell-select mastery-select m-已掌握" aria-label="Q60 掌握情况"><option value="未作答">未作答</option><option value="需复习">需复习</option><option value="已掌握" selected>已掌握</option></select>
+          </td>
+          <td class="col-date" data-value="2026-12-29">2026-12-29</td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -761,7 +1636,7 @@
     (() => {
       const KEY = "classic-cs-questions-mastery-v1";
       const HEADERS = ["题号", "关联总排名", "优先级", "分类", "关联概念", "问题类型", "难度", "经典问题 / 场景", "核心根因 / 陷阱", "解法 / 防线", "掌握情况", "复习日期"];
-      const SEED = [{"id": "Q01", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "故障场景", "difficulty": "中", "scenario": "用户只打算付一次钱，但请求响应超时或网关/客户端重试后，订单被创建或扣款了两次。", "rootCause": "写操作无唯一业务标识，服务端无法区分“超时重试”与“新的合法请求”。", "solution": "客户端生成唯一 Idempotency-Key，服务端按 key 识别重试并返回原结果；仅靠前端按钮置灰防不住网络/代理重试。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q02", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "一致性", "difficulty": "中", "scenario": "后端分 3 步：1) SELECT 查 key → 2) 改业务表 → 3) INSERT key，没有打包进同一事务，第 2 步后崩溃。", "rootCause": "业务副作用与幂等键落库非原子；重试时查不到 key，副作用再次执行。", "solution": "将本地业务写入与幂等键记录放在同一数据库事务里原子提交（或先占位后更新状态机）。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q03", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "并发竞态", "difficulty": "中", "scenario": "同一 Idempotency-Key 同一毫秒打到两台实例，虽然包了本地事务，但 key 列只有普通索引无 UNIQUE。", "rootCause": "默认隔离级别快照读下，A/B 同时 SELECT 都见“不存在”，双双往下执行并提交（check-then-insert 竞态）。", "solution": "给幂等键加数据库 UNIQUE 唯一约束，改为直接 INSERT 占位并处理冲突，不要先 SELECT 再 INSERT。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q04", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "并发竞态", "difficulty": "高", "scenario": "在 READ COMMITTED（RC）隔离级别下，用 SELECT ... FOR UPDATE 去锁一个还不存在的幂等键。", "rootCause": "RC 下不存在的行无行可锁，加锁无法阻止两个事务同时进入并各自插入。", "solution": "性价比上 UNIQUE 约束远高于拉高到 SERIALIZABLE 隔离级别；用 UNIQUE + 先 INSERT 占位。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q05", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "一致性", "difficulty": "高", "scenario": "流程：INSERT PENDING 提交 → 调第三方支付 HTTP 已扣款成功 → UPDATE DONE 前服务 OOM 重启，随后带同 key 重试查到 PENDING。", "rootCause": "远程 HTTP 调用无法纳入本地 DB 事务，存在“下游已成功、本地状态未终结”的崩溃窗口。", "solution": "幂等键端到端透传（下游写请求带稳定 req-id）+ 后台任务轮询 PENDING 对账/幂等重试（若下游不幂等则先查单）；同步撞到 PENDING 回 202/409。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q06", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "API契约", "difficulty": "高", "scenario": "买 1 台手机点提交带 key=K1 超时，用户未刷新顺手改为 2 台再点提交，仍复用了 K1。", "rootCause": "仅按 key 去重会静默返回 1 台的结果或造成 1 台/2 台结果模糊。", "solution": "前端显式提示 loading，变更业务意图必须换新 key；后端硬防线：存 request_hash（请求体摘要），同 key 不同摘要直接拒 409/422。", "mastery": "需复习", "date": "2026-12-26"}, {"id": "Q07", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "死锁", "difficulty": "中", "scenario": "表里有 id=10 和 id=20：T1 A UPDATE 10 → T2 B UPDATE 20 → T3 A UPDATE 20 → T4 B UPDATE 10。", "rootCause": "两个事务以相反顺序申请互斥行锁，形成等待环。", "solution": "约定并强制按统一主键/ID 排序顺序加锁，或拆分/缩短事务持有锁时间；业务侧对死锁错误做有限重试。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q08", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "死锁", "difficulty": "高", "scenario": "MySQL InnoDB RR，表只有 id=10 和 20：T1 A SELECT id=15 FOR UPDATE → T2 B SELECT id=15 FOR UPDATE → T3 A INSERT 15 → T4 B INSERT 15。", "rootCause": "误以为不存在的行没锁；实际 RR 会加间隙锁 (10,20)。间隙锁彼此兼容（T2 不阻塞），但各自阻塞对方 INSERT 的插入意向锁，T3/T4 互等成死锁。", "solution": "确保单行唯一时加 UNIQUE 约束并去掉先查后插、直接 INSERT；若业务不需要 RR 幻读防护，评估切到 RC 减少间隙锁。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q09", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "一致性", "difficulty": "中", "scenario": "RR 下 id=10 的 user_id=1：T1 A SELECT 读到 1 → T2 B UPDATE 为 99 并提交 → T3 A 再 SELECT → T4 A 执行 UPDATE user_id=user_id+1。", "rootCause": "混用快照读与当前读的直觉陷阱：普通 SELECT 复用首次 ReadView 读到 1；UPDATE 走当前读读到最新提交值 99。", "solution": "T3 读 1，T4 更新为 100（之后 A 自己再普通 SELECT 也能看到 100）。涉及并发扣减/累加务必用原子当前读更新，不要读出旧值算完写回。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q10", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "一致性", "difficulty": "中", "scenario": "Cache-Aside 写操作写成“先删 Redis 再更新 DB”，并发读写下导致 Redis 长期留存旧值。", "rootCause": "W 删缓存后尚未更新完 DB，R 插队 miss 读到 DB 旧值并回填缓存，W 随后提交 DB 但不再删缓存。", "solution": "改为“先更新 DB 再删缓存”（删除比写缓存更幂等，避免并发乱序覆盖）。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q11", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "高", "scenario": "先更新 DB 成功，但在删 Redis 前进程 OOM 重启或网络闪断，导致 DB 新值、Redis 长期旧值。", "rootCause": "更新 DB 与删 Redis 是两个外部系统操作，无法原子绑定；把 Redis 写进 DB 事务会强耦合可用性与延迟。", "solution": "用独立 Outbox 表或 CDC 订阅 binlog 投递 MQ，消费者失败重试删缓存，做到解耦与最终一致，再配 TTL 兜底。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q12", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "中", "scenario": "大量查询不存在的 id（缓存没有、DB 也没有），请求全部穿透两层直击 DB，CPU 飙高。", "rootCause": "正常 Cache-Aside 只回填 DB 查到的结果，查不到的 key 每次都 miss。", "solution": "入口参数校验 + 缓存短 TTL 空值（not-found） + 布隆过滤器拦截不存在的 key。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q13", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "并发竞态", "difficulty": "中", "scenario": "单个超级热点 key（DB 里存在）刚好过期，瞬间海量并发全打在 DB 的这一行上。", "rootCause": "缓存过期到第一个请求回填完成之间的窗口内，所有并发请求同时 miss 并回源 DB。", "solution": "按 key 维度做互斥锁 / singleflight（只放 1 个请求回源重建），超热点可用逻辑过期永不过期 + 后台异步刷新。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q14", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "中", "scenario": "大量不同 key 在同一秒集体过期（或 Redis 整机宕机），整片流量同时砸向 DB。", "rootCause": "批量写入缓存时用了相同的固定 TTL，导致同时失效，或无缓存降级保护。", "solution": "TTL 加随机抖动（jitter）打散过期时间；配合 Redis 高可用集群、限流与熔断降级。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q15", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "高", "scenario": "已上线“缓存 not-found 空值(TTL=5min)”，攻击者每秒发 5 万个完全不重复的随机不存在 id。", "rootCause": "不重复 ID 既每次都穿透到 DB，又把大量无用空值写满 Redis 内存、挤出热点数据。", "solution": "前置布隆过滤器（极小内存判断“一定不存在”）+ 接口限流/异常空值频率检测 + 缩短空值 TTL + 参数格式校验。", "mastery": "需复习", "date": "2026-12-27"}, {"id": "Q16", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "中", "scenario": "链路 网关->A->B->DB，B 慢查询拖到 2s（未宕机），A 配了重试且无并发隔离，几分钟后 A 及不依赖 B 的接口全挂。", "rootCause": "慢请求占满共享线程/连接池导致无辜接口饿死；上游超时重试进一步推高 B 与 DB 负载形成正反馈（重试风暴）。", "solution": "舱壁隔离（限制调 B 的并发/连接池上限）、合理超时、熔断降级，禁止无保护盲目重试。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q17", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "架构权衡", "difficulty": "高", "scenario": "网关->A->B->C 三层每层各自配 超时=2s、重试=3次（1原始+3重试），C 卡顿 3s 时最坏打多少次？", "rootCause": "多层叠加重试呈指数放大（4*4*4=64 倍）；且没有 Deadline 透传，上游已超时放弃而下游仍在空算。", "solution": "只在最贴近故障点的单层对幂等请求做重试（配退避+抖动+重试预算）；全链路透传剩余 Deadline，超时立即取消下游。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q18", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "中", "scenario": "服务 A 处理上限 100 QPS，前端挂无界内存队列，突然涌入 500 QPS 持续 2 分钟。", "rootCause": "缺乏背压导致队列无限增长：1) 内存 OOM；2) 排队延迟超过上游超时，出队处理的全是已失效请求。", "solution": "改用有界队列 + Fail Fast（返回 429/503 主动卸荷），把压力显式反馈回上游。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q19", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "架构权衡", "difficulty": "中", "scenario": "高并发报 connection pool exhausted，DB 仅 8 核 CPU，有人建议将 maxOpenConns 从 20 直接调到 500。", "rootCause": "连接池过大导致 DB 内部锁争用、CPU 上下文切换与磁盘/缓存抖动剧增，延迟升高、吞吐反而下降。", "solution": "连接池按 DB 核心数合理设上限（宁可在应用侧短暂排队也别压垮 DB），并分开配置获取连接/建连/读写超时。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q20", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "高", "scenario": "高峰期 A 返回 429/503 保住核心流量 50ms 延迟，同事提议网关对 429/503 自动重试 3 次改善报错率。", "rootCause": "429/503 是明确的背压降速信号，在网关盲目重试等于把刚卸掉的流量重新灌回来制造二次雪崩。", "solution": "拒绝无脑网关重试；若需重试，仅限幂等请求，且必须带指数退避 + Jitter、重试预算上限，并尊重 Retry-After 头。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q21", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "并发竞态", "difficulty": "中", "scenario": "同步打印 A -> setTimeout(B,0) -> Promise.resolve().then(打印C并setTimeout(D,0)).then(打印E) -> 同步打印 F，预测顺序。", "rootCause": "易误以为已 resolved 的 Promise.then 会立刻同步执行；实际仍须进微任务队列等当前同步调用栈清空。", "solution": "正确顺序 A F C E B D：同步栈(A,F) -> 清空微任务队列(C,E，期间注册 D) -> 下一轮宏任务(B,D)。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q22", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "故障场景", "difficulty": "中", "scenario": "对比 loop1: Promise.resolve().then(loop1) 与 loop2: setTimeout(loop2, 0) 在浏览器里的渲染与点击表现。", "rootCause": "浏览器渲染与输入事件在微任务队列彻底清空后才会执行；loop1 不断往当前轮微任务队列追加，队列永不空。", "solution": "loop1 导致页面彻底卡死/饿死；loop2 每次只调度下一轮宏任务，浏览器能在间隙正常渲染与响应点击。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q23", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "并发竞态", "difficulty": "中", "scenario": "async foo(): log(1) -> await new Promise(r => { log(2); r(); }) -> log(3)；调用 foo() 后 log(4)，预测顺序。", "rootCause": "易把 new Promise(executor) 当作异步微任务；实际上 executor 立刻同步执行，只有 await 后面的代码进微任务队列。", "solution": "正确顺序 1 2 4 3：1、2、4 均在同步调用栈内执行，3 作为 await continuation 在本轮微任务阶段执行。", "mastery": "需复习", "date": "2026-12-27"}, {"id": "Q24", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "架构权衡", "difficulty": "中", "scenario": "前端需计算 10 万条本地数据并实时刷新进度条，若写成 Promise.resolve().then(nextChunk) 递归分片，页面会怎样？", "rootCause": "微任务分片仍在同一轮渲染前连续跑完，浏览器没机会重绘进度条也无法响应点击。", "solution": "改用宏任务分片（setTimeout(0) / requestAnimationFrame / scheduler.yield()）让出主线程，或把 CPU 计算移入 Web Worker。", "mastery": "已掌握", "date": "2026-12-27"}];
+      const SEED = [{"id": "Q01", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "故障场景", "difficulty": "中", "scenario": "用户只打算付一次钱，但请求响应超时或网关/客户端重试后，订单被创建或扣款了两次。", "rootCause": "写操作无唯一业务标识，服务端无法区分“超时重试”与“新的合法请求”。", "solution": "客户端生成唯一 Idempotency-Key，服务端按 key 识别重试并返回原结果；仅靠前端按钮置灰防不住网络/代理重试。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q02", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "一致性", "difficulty": "中", "scenario": "后端分 3 步：1) SELECT 查 key → 2) 改业务表 → 3) INSERT key，没有打包进同一事务，第 2 步后崩溃。", "rootCause": "业务副作用与幂等键落库非原子；重试时查不到 key，副作用再次执行。", "solution": "将本地业务写入与幂等键记录放在同一数据库事务里原子提交（或先占位后更新状态机）。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q03", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "并发竞态", "difficulty": "中", "scenario": "同一 Idempotency-Key 同一毫秒打到两台实例，虽然包了本地事务，但 key 列只有普通索引无 UNIQUE。", "rootCause": "默认隔离级别快照读下，A/B 同时 SELECT 都见“不存在”，双双往下执行并提交（check-then-insert 竞态）。", "solution": "给幂等键加数据库 UNIQUE 唯一约束，改为直接 INSERT 占位并处理冲突，不要先 SELECT 再 INSERT。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q04", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "并发竞态", "difficulty": "高", "scenario": "在 READ COMMITTED（RC）隔离级别下，用 SELECT ... FOR UPDATE 去锁一个还不存在的幂等键。", "rootCause": "RC 下不存在的行无行可锁，加锁无法阻止两个事务同时进入并各自插入。", "solution": "性价比上 UNIQUE 约束远高于拉高到 SERIALIZABLE 隔离级别；用 UNIQUE + 先 INSERT 占位。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q05", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "一致性", "difficulty": "高", "scenario": "流程：INSERT PENDING 提交 → 调第三方支付 HTTP 已扣款成功 → UPDATE DONE 前服务 OOM 重启，随后带同 key 重试查到 PENDING。", "rootCause": "远程 HTTP 调用无法纳入本地 DB 事务，存在“下游已成功、本地状态未终结”的崩溃窗口。", "solution": "幂等键端到端透传（下游写请求带稳定 req-id）+ 后台任务轮询 PENDING 对账/幂等重试（若下游不幂等则先查单）；同步撞到 PENDING 回 202/409。", "mastery": "已掌握", "date": "2026-12-26"}, {"id": "Q06", "rank": 18, "priority": "P0", "category": "分布式与一致性", "concept": "幂等性设计与去重键", "kind": "API契约", "difficulty": "高", "scenario": "买 1 台手机点提交带 key=K1 超时，用户未刷新顺手改为 2 台再点提交，仍复用了 K1。", "rootCause": "仅按 key 去重会静默返回 1 台的结果或造成 1 台/2 台结果模糊。", "solution": "前端显式提示 loading，变更业务意图必须换新 key；后端硬防线：存 request_hash（请求体摘要），同 key 不同摘要直接拒 409/422。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q07", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "死锁", "difficulty": "中", "scenario": "表里有 id=10 和 id=20：T1 A UPDATE 10 → T2 B UPDATE 20 → T3 A UPDATE 20 → T4 B UPDATE 10。", "rootCause": "两个事务以相反顺序申请互斥行锁，形成等待环。", "solution": "约定并强制按统一主键/ID 排序顺序加锁，或拆分/缩短事务持有锁时间；业务侧对死锁错误做有限重试。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q08", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "死锁", "difficulty": "高", "scenario": "MySQL InnoDB RR，表只有 id=10 和 20：T1 A SELECT id=15 FOR UPDATE → T2 B SELECT id=15 FOR UPDATE → T3 A INSERT 15 → T4 B INSERT 15。", "rootCause": "误以为不存在的行没锁；实际 RR 会加间隙锁 (10,20)。间隙锁彼此兼容（T2 不阻塞），但各自阻塞对方 INSERT 的插入意向锁，T3/T4 互等成死锁。", "solution": "确保单行唯一时加 UNIQUE 约束并去掉先查后插、直接 INSERT；若业务不需要 RR 幻读防护，评估切到 RC 减少间隙锁。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q09", "rank": 11, "priority": "P0", "category": "数据库与存储内核", "concept": "MVCC 与行锁/间隙锁/死锁", "kind": "一致性", "difficulty": "中", "scenario": "RR 下 id=10 的 user_id=1：T1 A SELECT 读到 1 → T2 B UPDATE 为 99 并提交 → T3 A 再 SELECT → T4 A 执行 UPDATE user_id=user_id+1。", "rootCause": "混用快照读与当前读的直觉陷阱：普通 SELECT 复用首次 ReadView 读到 1；UPDATE 走当前读读到最新提交值 99。", "solution": "T3 读 1，T4 更新为 100（之后 A 自己再普通 SELECT 也能看到 100）。涉及并发扣减/累加务必用原子当前读更新，不要读出旧值算完写回。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q10", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "一致性", "difficulty": "中", "scenario": "Cache-Aside 写操作写成“先删 Redis 再更新 DB”，并发读写下导致 Redis 长期留存旧值。", "rootCause": "W 删缓存后尚未更新完 DB，R 插队 miss 读到 DB 旧值并回填缓存，W 随后提交 DB 但不再删缓存。", "solution": "改为“先更新 DB 再删缓存”（删除比写缓存更幂等，避免并发乱序覆盖）。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q11", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "高", "scenario": "先更新 DB 成功，但在删 Redis 前进程 OOM 重启或网络闪断，导致 DB 新值、Redis 长期旧值。", "rootCause": "更新 DB 与删 Redis 是两个外部系统操作，无法原子绑定；把 Redis 写进 DB 事务会强耦合可用性与延迟。", "solution": "用独立 Outbox 表或 CDC 订阅 binlog 投递 MQ，消费者失败重试删缓存，做到解耦与最终一致，再配 TTL 兜底。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q12", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "中", "scenario": "大量查询不存在的 id（缓存没有、DB 也没有），请求全部穿透两层直击 DB，CPU 飙高。", "rootCause": "正常 Cache-Aside 只回填 DB 查到的结果，查不到的 key 每次都 miss。", "solution": "入口参数校验 + 缓存短 TTL 空值（not-found） + 布隆过滤器拦截不存在的 key。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q13", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "并发竞态", "difficulty": "中", "scenario": "单个超级热点 key（DB 里存在）刚好过期，瞬间海量并发全打在 DB 的这一行上。", "rootCause": "缓存过期到第一个请求回填完成之间的窗口内，所有并发请求同时 miss 并回源 DB。", "solution": "按 key 维度做互斥锁 / singleflight（只放 1 个请求回源重建），超热点可用逻辑过期永不过期 + 后台异步刷新。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q14", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "中", "scenario": "大量不同 key 在同一秒集体过期（或 Redis 整机宕机），整片流量同时砸向 DB。", "rootCause": "批量写入缓存时用了相同的固定 TTL，导致同时失效，或无缓存降级保护。", "solution": "TTL 加随机抖动（jitter）打散过期时间；配合 Redis 高可用集群、限流与熔断降级。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q15", "rank": 22, "priority": "P0", "category": "分布式与一致性", "concept": "缓存穿透、击穿、雪崩与双写一致性", "kind": "故障场景", "difficulty": "高", "scenario": "已上线“缓存 not-found 空值(TTL=5min)”，攻击者每秒发 5 万个完全不重复的随机不存在 id。", "rootCause": "不重复 ID 既每次都穿透到 DB，又把大量无用空值写满 Redis 内存、挤出热点数据。", "solution": "前置布隆过滤器（极小内存判断“一定不存在”）+ 接口限流/异常空值频率检测 + 缩短空值 TTL + 参数格式校验。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q16", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "中", "scenario": "链路 网关->A->B->DB，B 慢查询拖到 2s（未宕机），A 配了重试且无并发隔离，几分钟后 A 及不依赖 B 的接口全挂。", "rootCause": "慢请求占满共享线程/连接池导致无辜接口饿死；上游超时重试进一步推高 B 与 DB 负载形成正反馈（重试风暴）。", "solution": "舱壁隔离（限制调 B 的并发/连接池上限）、合理超时、熔断降级，禁止无保护盲目重试。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q17", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "架构权衡", "difficulty": "高", "scenario": "网关->A->B->C 三层每层各自配 超时=2s、重试=3次（1原始+3重试），C 卡顿 3s 时最坏打多少次？", "rootCause": "多层叠加重试呈指数放大（4*4*4=64 倍）；且没有 Deadline 透传，上游已超时放弃而下游仍在空算。", "solution": "只在最贴近故障点的单层对幂等请求做重试（配退避+抖动+重试预算）；全链路透传剩余 Deadline，超时立即取消下游。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q18", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "中", "scenario": "服务 A 处理上限 100 QPS，前端挂无界内存队列，突然涌入 500 QPS 持续 2 分钟。", "rootCause": "缺乏背压导致队列无限增长：1) 内存 OOM；2) 排队延迟超过上游超时，出队处理的全是已失效请求。", "solution": "改用有界队列 + Fail Fast（返回 429/503 主动卸荷），把压力显式反馈回上游。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q19", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "架构权衡", "difficulty": "中", "scenario": "高并发报 connection pool exhausted，DB 仅 8 核 CPU，有人建议将 maxOpenConns 从 20 直接调到 500。", "rootCause": "连接池过大导致 DB 内部锁争用、CPU 上下文切换与磁盘/缓存抖动剧增，延迟升高、吞吐反而下降。", "solution": "连接池按 DB 核心数合理设上限（宁可在应用侧短暂排队也别压垮 DB），并分开配置获取连接/建连/读写超时。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q20", "rank": 5, "priority": "P0", "category": "网络协议与通信", "concept": "连接池、超时、重试与背压", "kind": "故障场景", "difficulty": "高", "scenario": "高峰期 A 返回 429/503 保住核心流量 50ms 延迟，同事提议网关对 429/503 自动重试 3 次改善报错率。", "rootCause": "429/503 是明确的背压降速信号，在网关盲目重试等于把刚卸掉的流量重新灌回来制造二次雪崩。", "solution": "拒绝无脑网关重试；若需重试，仅限幂等请求，且必须带指数退避 + Jitter、重试预算上限，并尊重 Retry-After 头。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q21", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "并发竞态", "difficulty": "中", "scenario": "同步打印 A -> setTimeout(B,0) -> Promise.resolve().then(打印C并setTimeout(D,0)).then(打印E) -> 同步打印 F，预测顺序。", "rootCause": "易误以为已 resolved 的 Promise.then 会立刻同步执行；实际仍须进微任务队列等当前同步调用栈清空。", "solution": "正确顺序 A F C E B D：同步栈(A,F) -> 清空微任务队列(C,E，期间注册 D) -> 下一轮宏任务(B,D)。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q22", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "故障场景", "difficulty": "中", "scenario": "对比 loop1: Promise.resolve().then(loop1) 与 loop2: setTimeout(loop2, 0) 在浏览器里的渲染与点击表现。", "rootCause": "浏览器渲染与输入事件在微任务队列彻底清空后才会执行；loop1 不断往当前轮微任务队列追加，队列永不空。", "solution": "loop1 导致页面彻底卡死/饿死；loop2 每次只调度下一轮宏任务，浏览器能在间隙正常渲染与响应点击。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q23", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "并发竞态", "difficulty": "中", "scenario": "async foo(): log(1) -> await new Promise(r => { log(2); r(); }) -> log(3)；调用 foo() 后 log(4)，预测顺序。", "rootCause": "易把 new Promise(executor) 当作异步微任务；实际上 executor 立刻同步执行，只有 await 后面的代码进微任务队列。", "solution": "正确顺序 1 2 4 3：1、2、4 均在同步调用栈内执行，3 作为 await continuation 在本轮微任务阶段执行。", "mastery": "需复习", "date": "2026-12-27"}, {"id": "Q24", "rank": 16, "priority": "P0", "category": "并发、异步与内存模型", "concept": "事件循环（Event Loop）、微任务与宏任务", "kind": "架构权衡", "difficulty": "中", "scenario": "前端需计算 10 万条本地数据并实时刷新进度条，若写成 Promise.resolve().then(nextChunk) 递归分片，页面会怎样？", "rootCause": "微任务分片仍在同一轮渲染前连续跑完，浏览器没机会重绘进度条也无法响应点击。", "solution": "改用宏任务分片（setTimeout(0) / requestAnimationFrame / scheduler.yield()）让出主线程，或把 CPU 计算移入 Web Worker。", "mastery": "已掌握", "date": "2026-12-27"}, {"id": "Q25", "rank": 26, "priority": "P0", "category": "操作系统与底层机制", "concept": "IO 多路复用（epoll / kqueue）", "kind": "性能与扩展", "difficulty": "中", "scenario": "10 万个并发 TCP 长连接里只有几十个活跃时，select/poll 性能急剧退化，而 epoll 仍能稳定保持低延迟，内核底层差异在哪？", "rootCause": "select/poll 每次调用都要全量拷贝 fd 集合（select 位图常见上限 1024 且原地改写）并在内核/用户态 O(n) 扫全量；易误以为 epoll 通过共享内存返回且复杂度是严格 O(1)。", "solution": "epoll 用 epoll_ctl 在红黑树维护注册 fd（O(log n)），注册时挂 socket 回调；网卡收包中断把节点写入 rdlist，epoll_wait 只把就绪的 k 个事件拷回用户态，开销为 O(k)（io_uring 才用共享环缓冲）。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q26", "rank": 26, "priority": "P0", "category": "操作系统与底层机制", "concept": "IO 多路复用（epoll / kqueue）", "kind": "故障场景", "difficulty": "中", "scenario": "epoll ET 模式下 socket 收到 10KB 数据，业务只 read() 了 4KB 就回到 epoll_wait 等待，且客户端发完后在等服务端响应。", "rootCause": "ET 只在状态从未就绪变为就绪（新数据到达）时通知一次，接收缓冲区剩余 6KB 不会再触发事件。", "solution": "ET 必须循环调用 read() 直到返回 EAGAIN 或对端关闭，确保缓冲区读干后再返回 epoll_wait。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q27", "rank": 26, "priority": "P0", "category": "操作系统与底层机制", "concept": "IO 多路复用（epoll / kqueue）", "kind": "故障场景", "difficulty": "高", "scenario": "epoll ET 模式按规范写了 while 循环读干数据，但忘了给 socket 设置 O_NONBLOCK；客户端发来 10KB 后等待响应。", "rootCause": "默认阻塞 socket 在缓冲区空时 read() 会让线程休眠；循环读完 10KB 后再次 read() 阻塞，导致客户端与服务端互等死锁，并卡死整个事件循环线程饿死所有连接。", "solution": "ET（及一般 Reactor 事件循环）的 socket 必须设置 O_NONBLOCK，循环读到 errno == EAGAIN/EWOULDBLOCK 时立即退出交回事件循环。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q28", "rank": 26, "priority": "P0", "category": "操作系统与底层机制", "concept": "IO 多路复用（epoll / kqueue）", "kind": "故障场景", "difficulty": "中", "scenario": "LT 模式下写网关时，在 epoll_ctl(ADD) 中常驻注册 EPOLLIN | EPOLLOUT，服务刚启动几乎无流量但单核 CPU 飙到 100%。", "rootCause": "socket 发送缓冲区默认存在空闲空间，“可写”条件几乎永远成立，LT 模式下 epoll_wait 每次立刻返回 EPOLLOUT 造成忙等空转。", "solution": "写数据时先直接 write()，仅当返回部分写入或 EAGAIN（发送缓冲区满）时才通过 epoll_ctl(MOD) 临时注册 EPOLLOUT，待写缓冲排空后立即摘除。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q29", "rank": 26, "priority": "P0", "category": "操作系统与底层机制", "concept": "IO 多路复用（epoll / kqueue）", "kind": "架构权衡", "difficulty": "高", "scenario": "基于 epoll ET 模式的单线程 API 网关服务 5 万连接，其中 1 个客户端持续以极高带宽上传大文件，导致其余连接全部卡顿超时。", "rootCause": "为了读干缓冲区而无上限执行 while(read() > 0)，高速连接持续占满事件循环线程，饿死其他就绪连接。", "solution": "设单轮读配额（read budget，如每次最多读 64KB）后主动让出并重排/重触发该 fd，结合限流/请求体上限与多 worker（SO_REUSEPORT）隔离负载。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q30", "rank": 34, "priority": "P0", "category": "安全与隐私基础", "concept": "同源策略（SOP）与 CORS 预检", "kind": "安全与攻击", "difficulty": "中", "scenario": "evil.com 用 fetch POST bank.com/transfer（无自定义头、Content-Type: application/x-www-form-urlencoded、credentials: 'include'），bank.com 未配任何 CORS 响应头。", "rootCause": "该请求满足“简单请求”条件，浏览器不发 OPTIONS 预检，直接携带 Cookie 发出 POST；SOP 只阻止 JS 读取响应体，不阻止写操作到达后端。", "solution": "后端转账等写操作照样会执行，必须靠 CSRF Token / SameSite Cookie / Origin 校验与鉴权防护，绝不能把 CORS 当作防 CSRF 或服务端鉴权手段。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q31", "rank": 34, "priority": "P0", "category": "安全与隐私基础", "concept": "同源策略（SOP）与 CORS 预检", "kind": "设计原理", "difficulty": "中", "scenario": "为什么 Content-Type 为 form-urlencoded/multipart/text-plain 的 POST 不发预检，而换成 application/json、自定义头或 PUT/DELETE 就必须先发 OPTIONS 预检？", "rootCause": "历史兼容性：HTML <form> 诞生起就能跨域发送这 3 类 POST，加预检会破坏老网站；而 JSON/自定义头/PUT/DELETE 过去无法由 HTML 跨域发出，老服务器默认其来自可信同源。", "solution": "非简单请求由浏览器先发 OPTIONS 预检确认服务器明确授权对应 Origin、Method 与 Headers 后，再发送真实请求。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q32", "rank": 34, "priority": "P0", "category": "安全与隐私基础", "concept": "同源策略（SOP）与 CORS 预检", "kind": "安全与攻击", "difficulty": "中", "scenario": "后端同时返回 Access-Control-Allow-Origin: * 与 Access-Control-Allow-Credentials: true，试图让跨域 fetch 带 Cookie 正常工作。", "rootCause": "若规范允许二者并存，任意站点 evil.com 都能携带受害者 Cookie 发起请求并直接读走私密响应体（余额/用户信息/CSRF Token），彻底击穿同源策略。", "solution": "浏览器规范硬性拒绝 * 与 Credentials: true 并存；带凭证跨域时必须返回精确匹配的单一 Origin。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q33", "rank": 34, "priority": "P0", "category": "安全与隐私基础", "concept": "同源策略（SOP）与 CORS 预检", "kind": "安全与攻击", "difficulty": "高", "scenario": "为了绕过 * 与 Credentials: true 报错，后端直接把请求头 req.headers.origin 原样写入 Access-Control-Allow-Origin 并开启 Allow-Credentials: true，未做校验。", "rootCause": "无校验回显 Origin 等效于允许任意站点带凭证读取隐私数据；使用 includes 或漏锚点正则也会被 evil-shop.com、shop.com.evil.com 绕过。", "solution": "使用精确白名单（scheme+host+port 全等）校验 Origin 后再回显，并配合 Vary: Origin 响应头。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q34", "rank": 34, "priority": "P0", "category": "安全与隐私基础", "concept": "同源策略（SOP）与 CORS 预检", "kind": "故障场景", "difficulty": "中", "scenario": "web.shop.com 与 admin.shop.com 跨域带 Cookie 调 api.shop.com（POST JSON + X-Trace-Id）：A) 每次请求前都多发 OPTIONS 延迟翻倍；B) admin.shop.com 偶发报 ACAO 不匹配，清 CDN 缓存后恢复。", "rootCause": "A) 未缓存预检响应结果；B) 响应缺少 Vary: Origin，CDN/反代把 web.shop.com 命中的响应头 ACAO: https://web.shop.com 缓存并错发给了 admin.shop.com。", "solution": "A) OPTIONS 响应加上 Access-Control-Max-Age（注意浏览器有上限，如 Chrome 约 2 小时）或改为同源反代 /api 消除跨域；B) 响应头增加 Vary: Origin 并确保 CDN 按 Origin 区分缓存键（私有认证响应本身也应避免公共缓存）。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q35", "rank": 7, "priority": "P0", "category": "数据库与存储内核", "concept": "索引原理：B+ 树与聚簇/覆盖索引", "kind": "性能与扩展", "difficulty": "高", "scenario": "InnoDB 表主键从自增 BIGINT(8B) 改为随机 UUIDv4(36B 字符串)，且表上有 5 个二级索引；千万行后写入 TPS 暴跌且磁盘占用激增。", "rootCause": "聚簇索引按主键排序，随机 UUID 破坏末尾顺序写，触发随机 IO、频繁页分裂与页内碎片；同时 36B 主键让内层节点 fanout 下降、树高增加，且每个二级索引叶子都保存主键，导致 5 个二级索引一起膨胀。", "solution": "保留内部自增 BIGINT 主键 + 对外唯一业务号，或改用时间有序的 UUIDv7/Snowflake（并优先 BINARY(16) 存储）。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q36", "rank": 7, "priority": "P0", "category": "数据库与存储内核", "concept": "索引原理：B+ 树与聚簇/覆盖索引", "kind": "性能与扩展", "difficulty": "中", "scenario": "orders 表有 idx_user_created(user_id, created_at)，但 SELECT * FROM orders WHERE user_id=100 ORDER BY created_at DESC LIMIT 1000000, 10 仍耗时数秒。", "rootCause": "LIMIT offset, N 会先扫描 100 万零 10 条并逐一回表取整行，再丢弃前 100 万条，产生百万次随机回表 IO。", "solution": "改用延迟关联（先在二级索引覆盖查出 10 个 id 再回表取整行，降为 10 次回表），或改用复合游标分页 WHERE (created_at, id) < (?, ?) 避免同一时间戳下重复/漏行。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q37", "rank": 7, "priority": "P0", "category": "数据库与存储内核", "concept": "索引原理：B+ 树与聚簇/覆盖索引", "kind": "设计原理", "difficulty": "中", "scenario": "联合索引 idx(a, b, c) 下，为什么 WHERE a=1 AND c=3 中的 c 无法二分定位？WHERE a>1 AND b=2 AND c=3 又如何走索引？", "rootCause": "联合索引严格按 (a, b, c) 字典序排列：跳过了 b 时，相同 a 下的 c 并非整体有序；a 使用范围查询后，b 和 c 在整个范围区间内也不再全局有序。", "solution": "两者均只能靠前导列做区间定位（a=1 或 a>1），后续条件只能靠索引下推（ICP）在索引层过滤减少回表，或调整列顺序匹配高频查询。", "mastery": "已掌握", "date": "2026-12-28"}, {"id": "Q38", "rank": 7, "priority": "P0", "category": "数据库与存储内核", "concept": "索引原理：B+ 树与聚簇/覆盖索引", "kind": "架构权衡", "difficulty": "中", "scenario": "区分易混概念：B+ 树相比 B 树多出的核心优势是什么？以及“覆盖索引”和“最左前缀原则”各自指什么？", "rootCause": "易将“覆盖索引”（所查列全在索引内、0 回表）误表述为“最左前缀”（联合索引前导列有序可复用前缀）。", "solution": "B+ 树非叶子不存数据（单页存更多 key、树更矮）且叶子双向链表相连（范围扫描无需回溯上层）；覆盖索引=查询所需列全部包含在索引中免回表；最左前缀=联合索引按列顺序排序，查询从最左连续匹配才能二分定位。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q39", "rank": 7, "priority": "P0", "category": "数据库与存储内核", "concept": "索引原理：B+ 树与聚簇/覆盖索引", "kind": "架构权衡", "difficulty": "高", "scenario": "5000 万行 orders 表高频查询：SELECT id,user_id,status,amount,created_at FROM orders WHERE user_id=? AND status IN ('PAID','SHIPPED') ORDER BY created_at DESC LIMIT 20，如何排联合索引列顺序？", "rootCause": "若建 (user_id, status, created_at DESC)，IN 把查询拆成两个 status 分支，各分支内有序但跨分支不全局有序，容易触发 Using filesort。", "solution": "典型分布（PAID/SHIPPED 占比高）优先 (user_id, created_at DESC, status[, amount])，按时间倒序扫并顺带过滤 status，凑满 20 条即停且免 filesort；若大量最新记录为其他状态导致扫描过长，可保留 (user_id, status, created_at DESC) 并改写为两个 LIMIT 20 的 UNION ALL 再归并 top 20。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q40", "rank": 33, "priority": "P0", "category": "安全与隐私基础", "concept": "Session/Cookie、JWT 与 Token 吊销", "kind": "安全与攻击", "difficulty": "中", "scenario": "JWT 的 Header.Payload.Signature 里放了用户手机号或内部权限字段，无服务端密钥的人能否看到？如果篡改 Payload 里的 role 为 admin 会怎样？", "rootCause": "易把 JWT 误以为加密或哈希存储；实际默认 JWS 的 Header/Payload 只是 Base64URL 明文编码，无任何机密性。", "solution": "绝不在 JWT Payload 放密码或敏感隐私（需要加密须用 JWE）；服务端靠对 Header.Payload 重新验签（HS256/RS256）识破篡改，校验的是完整性而非解密。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q41", "rank": 33, "priority": "P0", "category": "安全与隐私基础", "concept": "Session/Cookie、JWT 与 Token 吊销", "kind": "架构权衡", "difficulty": "中", "scenario": "使用 7 天有效期的纯无状态 JWT，产品要求退出登录、改密码、封号必须快速生效；如果每个 API 请求都查 DB/Redis 对比 token_version 会有什么矛盾？", "rootCause": "每请求查中心状态存储让 JWT 退化为有状态 Session，失去无状态免查库的核心收益。", "solution": "拆成短命 Access Token（5–15 分钟，无状态 JWT 只验签）+ 长命 Refresh Token（7–30 天，DB/Redis 有状态可吊销）；高危场景可再叠 Redis jti 黑名单（TTL=剩余有效期）或带失效广播的本地 token_version 缓存。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q42", "rank": 33, "priority": "P0", "category": "安全与隐私基础", "concept": "Session/Cookie、JWT 与 Token 吊销", "kind": "安全与攻击", "difficulty": "中", "scenario": "浏览器端存储 Token：对比 localStorage 与 HttpOnly+Secure+SameSite=Lax Cookie 在 XSS 和 CSRF 下的风险，以及 SameSite=Lax 的边界陷阱。", "rootCause": "localStorage 对 JS 完全可见，XSS 可直接窃取 Token 离线永久滥用（但免疫 CSRF）；且易误以为 SameSite=Lax 会拦截所有跨站请求。", "solution": "高安全 Web 应用优先将 Refresh Token 存入 HttpOnly+Secure+SameSite=Lax Cookie（防 JS 窃取本体+防跨站写请求；防 XSS 仍靠转义/CSP）。注意 Lax 在跨站顶层 GET 导航时仍带 Cookie，严禁 GET 做写操作（需完全拦截用 Strict）。", "mastery": "需复习", "date": "2026-12-29"}, {"id": "Q43", "rank": 33, "priority": "P0", "category": "安全与隐私基础", "concept": "Session/Cookie、JWT 与 Token 吊销", "kind": "安全与攻击", "difficulty": "高", "scenario": "采用短命 Access Token + 长命 Refresh Token（HttpOnly Cookie + 后端存储），攻击者盗走 RT1，现在真用户与攻击者都拿 RT1 来刷新，如何察觉泄露并止损？", "rootCause": "若仅让 RT1 一次性失效而不追踪已用记录，攻击者先用 RT1 换出 RT2 后，真用户刷新失败只会重登，攻击者手里的 RT2 仍能继续潜伏 14 天。", "solution": "实施 Refresh Token Rotation + Reuse Detection：每次刷新换新票并标记旧票所属 token family；一旦检测到已使用过的 RT1 再次被提交，立即吊销整条家族链（含 RT2）强制双方重登。前端多标签页并发刷新需配合 single-flight 锁或极短宽限窗防误杀。", "mastery": "需复习", "date": "2026-12-29"}, {"id": "Q44", "rank": 23, "priority": "P0", "category": "分布式与一致性", "concept": "消息队列语义（最多/至少/恰好一次）", "kind": "一致性", "difficulty": "中", "scenario": "订单服务需同时“往 MySQL 写入订单”与“向 MQ 发送 OrderCreated”；无论先发 MQ 再写 DB，还是先写 DB 再发 MQ，中间崩溃会出什么故障？", "rootCause": "数据库与 MQ 分属不同系统，无原子事务边界；先发 MQ 再写 DB 崩溃会产生幽灵消息（下游收到不存在的订单），先写 DB 再发 MQ 崩溃会丢消息（下游永远不知订单已建）。", "solution": "采用 Transactional Outbox：业务写入与待发消息同处一个本地 DB 事务原子提交，由后台 Relay/CDC 轮询或订阅 Binlog 可靠投递到 MQ（带唯一 msg_id）。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q45", "rank": 23, "priority": "P0", "category": "分布式与一致性", "concept": "消息队列语义（最多/至少/恰好一次）", "kind": "一致性", "difficulty": "中", "scenario": "一次拉取 offset 100..199，对比 3 种提交时机在崩溃时的后果：1) 定时 auto-commit；2) 先 ack 再执行；3) 先执行提交 DB 再 ack。", "rootCause": "auto-commit 在未处理完就提交会丢消息（若已处理完未到提交周期崩溃则还会重复消费）；先 ack 再执行崩溃会漏执行（At-Most-Once）；先提交 DB 再 ack 在 ack 前崩溃会重复投递（At-Least-Once）。", "solution": "禁用 auto-commit，严格采用“先完成业务写入与幂等记录提交 DB，最后再手动 ack”，并在消费端按 msg_id / 业务唯一键去重实现 Effectively-Once。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q46", "rank": 23, "priority": "P0", "category": "分布式与一致性", "concept": "消息队列语义（最多/至少/恰好一次）", "kind": "故障场景", "difficulty": "中", "scenario": "Kafka 单分区按“处理完才 ack”顺序消费时，上游误发格式非法消息 105，每次解析都抛异常不提交 offset。", "rootCause": "永久失败的毒丸消息（Poison Pill）无限重试引发分区队头阻塞（Head-of-Line Blocking），lag 飙升并饿死 106 之后所有正常消息。", "solution": "区分瞬态与永久错误：瞬态错误走带上限指数退避重试（可投递独立 Retry Topic 不堵主分区）；超限或不可重试错误写入死信队列（DLQ）+ 报警供人工排查重放，然后 commit 105 的 offset 放行后续消息。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q47", "rank": 23, "priority": "P0", "category": "分布式与一致性", "concept": "消息队列语义（最多/至少/恰好一次）", "kind": "架构权衡", "difficulty": "高", "scenario": "链路为 订单(MySQL) -> MQ -> 通知服务 -> 不支持 req-id 去重的外部短信商 API；调用超时时 MQ 能否独自保证恰好发一次短信？如何取舍？", "rootCause": "跨越不支持幂等去重的外部网络边界时，无法区分“对方未收到”与“对方已执行但回包丢失”（两军问题），任何 MQ 都无法独自实现端到端 Exactly-Once。", "solution": "能做的是 Outbox + 消费端记录已发状态尽量防重；对最后 0.01% 的不确定窗口按业务破坏性取舍：通知类可选择宁可偶发重发（At-Least-Once），不可逆资金/扣款类必须挂起 PENDING 等待对账/人工介入，严禁盲目重试。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q48", "rank": 2, "priority": "P0", "category": "网络协议与通信", "concept": "TCP 三次握手/四次挥手与可靠传输", "kind": "设计原理", "difficulty": "中", "scenario": "为什么 TCP 建连需要三次握手（不能两次），而关闭连接需要四次挥手？", "rootCause": "两次握手无法让服务端确认自己的发送通道和客户端的接收通道正常（也防不住历史滞留 SYN 误开新连接）；TCP 全双工，对端收到 FIN 时可能仍有未发完的数据。", "solution": "三次握手合并了服务端的 SYN+ACK；四次挥手让双方各自独立发送 FIN 停止本方向写入，数据发完后再各自收尾。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q49", "rank": 2, "priority": "P0", "category": "网络协议与通信", "concept": "TCP 三次握手/四次挥手与可靠传输", "kind": "故障场景", "difficulty": "中", "scenario": "网关每秒建 3000 个短连接调下游，本机堆积 5 万个 TIME_WAIT 并报 Cannot assign requested address；TIME_WAIT 在哪一端、为何要等 2MSL？", "rootCause": "TIME_WAIT 在主动关闭方（发出末次 ACK 的一方）。若立刻释放：1) 末次 ACK 丢失时无法响应对方重发的 FIN（易误回 RST）；2) 迷途旧数据包/旧 RST 可能落入同四元组新连接造成数据污染或误断连。", "solution": "不要企图跳过 TIME_WAIT 或盲目启用已被 Linux 4.12+ 移除的 tcp_tw_recycle；治本解法是启用 HTTP Keep-Alive / RPC 长连接池复用（辅助扩大临时端口范围或水平扩展）。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q50", "rank": 2, "priority": "P0", "category": "网络协议与通信", "concept": "TCP 三次握手/四次挥手与可靠传输", "kind": "故障场景", "difficulty": "中", "scenario": "后端服务器监控出现几万个 CLOSE_WAIT 连接并耗尽 fd，调大系统参数能解决吗？", "rootCause": "CLOSE_WAIT 出现在被动关闭方：收到对方 FIN 并回完 ACK 后，本端业务代码一直未调用 close() 发送自己的 FIN（如漏 defer conn.Close()/resp.Body.Close()、异常分支泄漏或线程卡死）。", "solution": "属于应用层资源泄漏 Bug，调 sysctl 无效；排查代码连接释放路径并确保 finally/defer 必关，配合超时与连接池。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q51", "rank": 2, "priority": "P0", "category": "网络协议与通信", "concept": "TCP 三次握手/四次挥手与可靠传输", "kind": "性能与扩展", "difficulty": "中", "scenario": "内网 RPC 的 RTT < 1ms，但每次发送几十字节小请求时，P99 延迟整齐地卡在 40ms 左右。", "rootCause": "不是网络拥塞：发送端开启 Nagle 算法攒小包等前一个 ACK，接收端开启 Delayed ACK（Linux 默认约 40ms，Windows 约 200ms）想捎带确认，双方互等形成固定 40ms 延迟尖刺。", "solution": "对低延迟 RPC/交互式连接开启 TCP_NODELAY 禁用 Nagle 算法（或一次性 writev/合并写完整请求帧）。", "mastery": "需复习", "date": "2026-12-29"}, {"id": "Q52", "rank": 2, "priority": "P0", "category": "网络协议与通信", "concept": "TCP 三次握手/四次挥手与可靠传输", "kind": "架构权衡", "difficulty": "中", "scenario": "TCP 发送端同时维护 rwnd 和 cwnd 两个窗口，实际发送上限怎么决定？各自保护谁？", "rootCause": "混淆流量控制与拥塞控制会导致把“接收端处理慢”误判为“网络丢包/拥塞”。", "solution": "在途未确认字节上限 = min(rwnd, cwnd)：rwnd（流量控制）保护接收端缓冲区不溢出；cwnd（拥塞控制）保护中间网络不过载（含建连慢启动阶段限制初始速率）。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q53", "rank": 3, "priority": "P0", "category": "网络协议与通信", "concept": "TLS/SSL 握手与 HTTPS", "kind": "安全与攻击", "difficulty": "中", "scenario": "中间人花钱买了受信任 CA 签发的 evil.com 合法证书，在用户访问 bank.com 时递出该证书；浏览器靠什么拦下？复制 bank.com 的公开真证书又为何不行？", "rootCause": "只知道“有证书链”容易忽略域名绑定与私钥所有权证明两步校验。", "solution": "CA 签名绑定了域名(SAN)+公钥+有效期，浏览器校验 SAN 与目标域名不匹配即拒；复制公开证书也无用，握手时服务端必须用匹配私钥做签名证明（CertificateVerify）。根证书预置在 OS/浏览器信任库。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q54", "rank": 3, "priority": "P0", "category": "网络协议与通信", "concept": "TLS/SSL 握手与 HTTPS", "kind": "安全与攻击", "difficulty": "中", "scenario": "间谍录下了去年的 TLS 流量；一年后服务器长期私钥意外泄露，静态 RSA 与 ECDHE（TLS 1.3 强制）分别还能否解密历史流量？", "rootCause": "静态 RSA 直接用长期私钥加密/解密会话对称密钥，一旦长期私钥泄露，历史全部录音可被离线解密。", "solution": "ECDHE 每次握手临时生成公私钥协商会话密钥并随即销毁临时私钥，长期私钥仅负责签名防冒充；长期私钥泄露不影响过去密文（前向保密 PFS）。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q55", "rank": 3, "priority": "P0", "category": "网络协议与通信", "concept": "TLS/SSL 握手与 HTTPS", "kind": "安全与攻击", "difficulty": "高", "scenario": "为什么 TLS 1.3 的 0-RTT 数据怕重放攻击，而非 0-RTT（1-RTT/2-RTT）握手里的请求不需要额外担心跨连接重放？", "rootCause": "0-RTT 在服务器给出任何新鲜随机数前就用旧 PSK 票据加密发出请求，攻击者可原样复制重发到同集群节点使服务端重复解密执行。", "solution": "1-RTT/2-RTT 先由双方交换新鲜随机数（与临时 key_share）推导全新会话密钥，连接内每条记录又有递增序号，跨连接重放直接解密/AEAD 验签失败；0-RTT 仅可放安全只读或已幂等请求（服务端不接受时回 425 Too Early）。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q56", "rank": 3, "priority": "P0", "category": "网络协议与通信", "concept": "TLS/SSL 握手与 HTTPS", "kind": "故障场景", "difficulty": "中", "scenario": "新域名上线后 Chrome 访问正常，但 curl / Go / Java 等后端客户端报错 unable to get local issuer certificate。", "rootCause": "服务端 TLS 配置只放了叶子证书，漏配中间 CA 证书（Intermediate CA）；Chrome 会靠本地缓存或证书内 AIA 字段自动补拉中间证书，严格客户端不会。", "solution": "服务端统一配置完整证书链 fullchain.pem（叶子证书在前、中间证书在后，无需根证书）。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q57", "rank": 3, "priority": "P0", "category": "网络协议与通信", "concept": "TLS/SSL 握手与 HTTPS", "kind": "性能与扩展", "difficulty": "中", "scenario": "跨地区新建 HTTPS 连接耗时 3 RTT（1 TCP + 2 TLS），有哪些最直接的优化手段？", "rootCause": "使用老版本 TLS 1.2 且每次请求新建短连接，反复支付完整握手延迟。", "solution": "升级 TLS 1.3（降至 1-RTT）；启用 Keep-Alive / HTTP/2 / 连接池复用（后续 0 握手开销）；安全/幂等请求可用 Session Resumption 或 0-RTT；通过 CDN 边缘节点就近终结 TLS 缩短物理 RTT。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q58", "rank": 1, "priority": "P0", "category": "网络协议与通信", "concept": "DNS 解析与缓存", "kind": "故障场景", "difficulty": "中", "scenario": "DNS 权威 TTL 早已改为 60s，切流到新 IP B 已过去 3 小时，但 Nginx 反代、Java 进程及 Keep-Alive 客户端仍持续请求旧 IP A。", "rootCause": "除了部分运营商缓存忽略 TTL 外：长连接池复用已有 TCP socket 不会重新查 DNS；Nginx 静态 proxy_pass 只在启动/reload 解析一次；JVM 内置 networkaddress.cache.ttl（特定策略下甚至永久 -1）。", "solution": "连接池设 MaxConnLifetime 或旧节点优雅断连；Nginx 配 resolver 并用变量形式 proxy_pass 触发按 TTL 重解析；合理配置 JVM DNS 缓存 TTL。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q59", "rank": 1, "priority": "P0", "category": "网络协议与通信", "concept": "DNS 解析与缓存", "kind": "故障场景", "difficulty": "高", "scenario": "K8s Pod 访问 api.stripe.com 等外部域名（2 个点）时偶发精准卡顿 5s；默认 resolv.conf 有 3 个 search 后缀和 options ndots:5。", "rootCause": "ndots:5 使域名先依次拼 3 个内网后缀并并发发 A+AAAA UDP 查询（共 3×2+2=8 次）；高并发下 Linux conntrack 处理同源端口并发 UDP 竞态丢包，触发 glibc 默认 timeout:5 重试。", "solution": "外部域名末尾加 '.'（FQDN 绝对域名，而非 '/'）；调低 Pod ndots:2；加 options single-request-reopen；或部署 NodeLocal DNSCache。", "mastery": "已掌握", "date": "2026-12-29"}, {"id": "Q60", "rank": 1, "priority": "P0", "category": "网络协议与通信", "concept": "DNS 解析与缓存", "kind": "架构权衡", "difficulty": "中", "scenario": "将线上高活域名 api.example.com（当前 DNS TTL=86400s）从 1.1.1.1 迁到 2.2.2.2，要求尽量不中断且出问题能分钟级回滚。", "rootCause": "若提前把未上线的 2.2.2.2 加进 DNS 双记录，一半流量会被打挂；若直接覆盖记录，受 24h 旧 TTL 缓存影响无法快速回滚且流量长期撕裂。", "solution": "1) 提前 ≥24h 只把 TTL 从 86400s 降到 60s（IP 仍指向已在线的 1.1.1.1），等满 24h 让全球旧缓存过期；2) 确认 2.2.2.2 完全就绪后切 DNS（回滚也仅分钟级）；3) 保活 1.1.1.1 数小时至流量归零（兼容无视 TTL 的缓存/长连接）再下线；4) 稳定后调回正常 TTL。", "mastery": "已掌握", "date": "2026-12-29"}];
       const table = document.getElementById("q-table");
       const tbody = document.getElementById("q-tbody");
       const meta = document.getElementById("count-meta");

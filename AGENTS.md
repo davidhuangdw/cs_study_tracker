@@ -30,5 +30,6 @@ EOF
 ```
 
 - 过程里出现错误假设或卡住的题目，标 `需复习`；独立答对的标 `已掌握`。
+- 同时在 `notes.md` 追加或更新该概念的基础知识卡片（一句话本质、核心机制、高频坑与防线、复习锚点），并同步目录。
 - CSV 是唯一数据源：仅通过 `scripts/update.py` 改写数据并重建 `.html`；若只做了手动 CSV 修改，运行 `python3 scripts/update.py rebuild`。
 - 完整参数见 `python3 scripts/update.py --help`；仅做快速答疑未完成概念时跳过更新。

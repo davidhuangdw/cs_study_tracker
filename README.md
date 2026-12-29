@@ -6,6 +6,7 @@
 
 - `full-stack-cs-concepts.csv` / `.html` — 概念总表（排序、筛选、本地编辑、`localStorage` + CSV 导入导出）
 - `classic-cs-questions.csv` / `.html` — 经典题库（答案默认折叠）
+- `notes.md` — 已学知识点的基础知识与高频坑复习手册
 - `scripts/update.py` — 增量更新 CSV 并重建两个 HTML（Python 3.9+，零依赖）
 - `AGENTS.md` — AI 提问引导方式与学完后的更新协议
 
